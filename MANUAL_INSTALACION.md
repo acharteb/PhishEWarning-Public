@@ -1,6 +1,6 @@
 # Manual de Instalación — PhishEWarning
 
-> **Todos los derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)**
+> **Todos los derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)**
 
 ## ¿Qué es PhishEWarning?
 
@@ -279,4 +279,15 @@ No. El análisis de enlaces, texto, imágenes y códigos QR se ejecuta localment
 
 ---
 
-**Todos los derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)**
+## Ficha Técnica (Lenguajes y Arquitectura)
+
+Para transparencia en evaluaciones de TI o ciberseguridad antes de instalar:
+
+- **Plataforma:** Extensión de Google Chrome **Manifest V3** (compatible con Chrome, Edge y Brave).
+- **Lenguajes:** **JavaScript moderno (ES2022 / ES Modules)**, **HTML5**, **CSS3**, **SVG**, **JSON** (feed MITRE ATT&CK v20) y **XML** (reglas Wazuh SIEM).
+- **Framework:** **Zero-Framework (Vanilla JS puro)** — sin frameworks externos en tiempo de ejecución ni *bundlers* ofuscados, garantizando arranque instantáneo, cero telemetría y resistencia XSS (`textContent` / `script-src 'self'`).
+- **Única librería local incluida:** `jsQR` (`lib/jsQR.js`, código abierto Apache-2.0) para decodificación 100 % local de códigos QR junto al `BarcodeDetector` nativo de Chrome.
+
+---
+
+**Todos los derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)**

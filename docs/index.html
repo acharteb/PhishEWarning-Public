@@ -548,11 +548,12 @@
         <li><a href="#s8"><span class="nav-num">08</span> Laboratorio Forense Local</a></li>
         <li><a href="#s9"><span class="nav-num">09</span> Log SOC y Wazuh SIEM</a></li>
         <li><a href="#s10"><span class="nav-num">10</span> Ajustes, Tema y Descarga</a></li>
+        <li><a href="#s11"><span class="nav-num">11</span> Lenguajes y Arquitectura</a></li>
       </ul>
       <div class="sidebar__sep"></div>
       <div class="sidebar__foot">
         <strong>Clic en cualquier captura</strong> para verla en pantalla completa.<br /><br />
-        <strong>Autor:</strong> Ing. Alfredo Charte
+        <strong>Autor:</strong> Alfredo Charte
       </div>
     </aside>
 
@@ -566,7 +567,7 @@
           Extensión de Google Chrome (<strong>Manifest V3</strong>) diseñada bajo principios estrictos de <strong>Zero-Trust sin exclusiones</strong> y <strong>privacidad 100 % local</strong>. Evalúa cada correo en tiempo real contra cabeceras criptográficas, URLs/QR, evasión y <strong>16 técnicas MITRE ATT&amp;CK v20 auto-actualizables</strong>, integrándose con <strong>VirusTotal</strong> y <strong>Wazuh SIEM</strong>.
         </p>
         <div class="author-bar">
-          <span><strong>Todos los Derechos reservados: Ing. Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
+          <span><strong>Todos los Derechos reservados: Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
           <span>Versión actual: <strong>v3.5.0</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
         </div>
         <div class="kpi-grid">
@@ -888,7 +889,7 @@
               </div>
             </div>
             <p style="font-size:12.5px; color:var(--muted); margin-top:16px;">
-              <strong>Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.5.0 · 100 % Local · Zero-Trust.
+              <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.5.0 · 100 % Local · Zero-Trust.
             </p>
           </div>
           <figure class="shot-frame">
@@ -898,13 +899,79 @@
         </div>
       </section>
 
+      <!-- SLIDE 11: LENGUAJES, FRAMEWORKS Y ARQUITECTURA TÉCNICA -->
+      <section class="slide" id="s11" data-slide="11">
+        <p class="kicker">11 · Ficha Técnica de Ingeniería</p>
+        <h2>Lenguajes, Frameworks y Arquitectura de PhishEWarning</h2>
+        <p class="lead">
+          PhishEWarning está construido con una arquitectura <strong>Zero-Framework (JavaScript nativo ES2022 sin dependencias externas pesadas)</strong>. Es una decisión deliberada de ciberseguridad para mantener la superficie de ataque al mínimo, cumplir una política <code>CSP</code> estricta (<code>script-src 'self'</code>) y permitir que cualquier auditor inspeccione el código directamente sin ofuscación ni <em>bundlers</em>.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Capa / Componente</th>
+              <th>Lenguaje / Estándar</th>
+              <th>Función dentro de PhishEWarning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Plataforma</strong></td>
+              <td><code>Chrome Extensions Manifest V3</code></td>
+              <td>Service Worker (<code>background.js</code>), Content Script (<code>content.js</code>) y Side Panel nativo por pestaña.</td>
+            </tr>
+            <tr>
+              <td><strong>Lenguaje Principal</strong></td>
+              <td><code>JavaScript ES2022 (ES Modules)</code></td>
+              <td>Motor de puntuación 0–100, analizadores locales (<code>analyzers/*.js</code>), decodificación forense y exportación SOC.</td>
+            </tr>
+            <tr>
+              <td><strong>Framework UI</strong></td>
+              <td><strong>Zero-Framework (Vanilla JS puro)</strong></td>
+              <td>Cero React/Angular/jQuery en ejecución; construcción segura con <code>document.createElement</code> y <code>textContent</code> (cero <code>innerHTML</code> / <code>eval</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Interfaz y Gráficos</strong></td>
+              <td><code>HTML5</code> · <code>CSS3</code> · <code>SVG puro</code></td>
+              <td>Variables CSS adaptadas en tiempo real al tema Claro/Oscuro de Chrome y gráfica de torta SVG sin librerías externas.</td>
+            </tr>
+            <tr>
+              <td><strong>APIs Nativas</strong></td>
+              <td><code>Chrome MV3 &amp; Web APIs</code></td>
+              <td><code>chrome.sidePanel</code>, <code>chrome.identity</code> (OAuth 2.0 <code>gmail.readonly</code>), <code>chrome.storage</code>, <code>chrome.notifications</code>, <code>MutationObserver</code>, <code>Canvas 2D</code> y <code>BarcodeDetector</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Única Librería Local</strong></td>
+              <td><code>jsQR</code> (<code>lib/jsQR.js</code>, Apache-2.0)</td>
+              <td>Empaquetada localmente y auditada (sin red ni <code>eval</code>) como respaldo para leer códigos QR en <code>&lt;canvas&gt;</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Threat Intel y SIEM</strong></td>
+              <td><code>JSON</code> · <code>NDJSON</code> · <code>CSV</code> · <code>XML</code></td>
+              <td>Feed declarativo MITRE ATT&amp;CK v20 anti-ReDoS, exportación DFIR/SOC y reglas <strong>Wazuh SIEM 4.x</strong> (<code>100900–100911</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Automatización / CI</strong></td>
+              <td><code>Node.js 22</code> · <code>Bash</code> · <code>GitHub Actions</code></td>
+              <td>Pruebas unitarias automatizadas, vigilante semanal MITRE STIX y publicación continua en GitHub Pages / Releases.</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="callout callout--green" style="margin-top:16px;">
+          <strong>Transparencia y Seguridad:</strong> Cero telemetría, cero código remoto ejecutable y 100 % compatible con auditorías corporativas de seguridad.
+        </div>
+        <p style="font-size:12.5px; color:var(--muted); margin-top:14px;">
+          <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.5.0.
+        </p>
+      </section>
+
     </main>
   </div>
 
   <!-- Controles de Modo Presentación -->
   <div class="deck-bar" role="region" aria-label="Navegación de diapositivas">
     <button type="button" class="btn" id="prevSlideBtn" aria-label="Diapositiva anterior">← Anterior</button>
-    <span class="deck-bar__counter" id="slideCounter">1 / 10</span>
+    <span class="deck-bar__counter" id="slideCounter">1 / 11</span>
     <button type="button" class="btn" id="nextSlideBtn" aria-label="Siguiente diapositiva">Siguiente →</button>
   </div>
 

@@ -1,6 +1,6 @@
 # PhishEWarning — Descarga Oficial, Presentación y Manual de Instalación
 
-> **Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)**
+> **Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)**
 
 Extensión de Google Chrome (**Manifest V3**, **100 % local / Zero-Trust sin exclusiones**) para **Gmail** y **Outlook Web**. Evalúa **todos los correos sin excepción** contra cabeceras **SPF / DKIM / DMARC**, homógrafos, *Open Redirects*, *Quishing* (con decodificador local `BarcodeDetector + jsQR` sin falsos positivos en firmas corporativas), **16 TTPs de MITRE ATT&CK v20.0** auto-actualizables y genera **Log Forense / SOC (30 días)** compatible con **Wazuh SIEM**.
 
@@ -38,4 +38,4 @@ Todas las instalaciones de PhishEWarning descargan automáticamente las nuevas r
 
 ---
 
-**Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)** · Consulta [LICENSE](./LICENSE).
+**Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)** · Consulta [LICENSE](./LICENSE).

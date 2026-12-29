@@ -467,12 +467,13 @@
         <li><a href="#gmail-api">5. Activar SPF/DKIM/DMARC (Opcional)</a></li>
         <li><a href="#actualizar">6. Cómo actualizar versiones</a></li>
         <li><a href="#permisos">7. Permisos y privacidad local</a></li>
-        <li><a href="#faq">8. Preguntas frecuentes</a></li>
+        <li><a href="#tecnologia">8. Lenguajes y arquitectura</a></li>
+        <li><a href="#faq">9. Preguntas frecuentes</a></li>
       </ul>
       <div class="toc__sep"></div>
       <div class="toc__meta">
         <strong>Versión:</strong> v3.5.0 (Zero-Trust)<br />
-        <strong>Autor:</strong> Ing. Alfredo Charte<br />
+        <strong>Autor:</strong> Alfredo Charte<br />
         <strong>Costo:</strong> Gratis · 100 % Local
       </div>
     </aside>
@@ -485,7 +486,7 @@
           Instala <strong>PhishEWarning - Detector Local</strong> en Google Chrome en menos de 3 minutos, sin conocimientos técnicos ni programas externos. Protege tu bandeja de Gmail y Outlook Web analizando el 100 % de los correos en tu propia computadora.
         </p>
         <div class="copyright-strip">
-          <span><strong>Todos los Derechos reservados: Ing. Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
+          <span><strong>Todos los Derechos reservados: Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
           <span>Última revisión: v3.5.0 · Diciembre 2026</span>
         </div>
         <div class="pill-row">
@@ -703,8 +704,40 @@
         </table>
       </section>
 
+      <section class="section" id="tecnologia">
+        <p class="section__kicker">Paso 8 · Ficha Técnica</p>
+        <h2>Lenguajes, Frameworks y Arquitectura Técnica</h2>
+        <p>PhishEWarning está desarrollado sin frameworks externos pesados (<strong>Zero-Framework / Vanilla JS puro</strong>) para arrancar al instante, mantener una superficie de ataque mínima y cumplir una política de seguridad CSP estricta (<code>script-src 'self'</code>):</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Componente</th>
+              <th>Tecnología utilizada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Plataforma</strong></td>
+              <td>Google Chrome Extensions <strong>Manifest V3 (MV3)</strong> — Service Worker, Content Script y Side Panel nativo.</td>
+            </tr>
+            <tr>
+              <td><strong>Lenguajes</strong></td>
+              <td><strong>JavaScript moderno (ES2022 / ES Modules)</strong>, <strong>HTML5</strong>, <strong>CSS3</strong>, <strong>SVG puro</strong>, <strong>JSON</strong> (feed MITRE ATT&amp;CK v20) y <strong>XML</strong> (reglas Wazuh SIEM 4.x).</td>
+            </tr>
+            <tr>
+              <td><strong>Framework UI</strong></td>
+              <td><strong>Zero-Framework (Vanilla JS + DOM API segura)</strong> — sin React, Angular ni jQuery en ejecución; cero <code>innerHTML</code> y cero <code>eval</code>.</td>
+            </tr>
+            <tr>
+              <td><strong>Única librería local</strong></td>
+              <td><code>jsQR</code> (<code>lib/jsQR.js</code>, licencia Apache-2.0) empaquetada localmente junto al <code>BarcodeDetector</code> nativo de Chrome para decodificar QR en <code>&lt;canvas&gt;</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
       <section class="section" id="faq">
-        <p class="section__kicker">Paso 8</p>
+        <p class="section__kicker">Paso 9</p>
         <h2>Preguntas Frecuentes de Instalación</h2>
         <details>
           <summary>Chrome me dice "No se encontró el archivo manifest.json" al cargar la carpeta</summary>
@@ -725,7 +758,7 @@
       </section>
 
       <footer class="footer">
-        <span><strong>Todos los Derechos reservados: Ing. Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
+        <span><strong>Todos los Derechos reservados: Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
         <span>PhishEWarning v3.5.0 · <a href="./index.html">Presentación y Guía de Uso ↗</a></span>
       </footer>
     </main>

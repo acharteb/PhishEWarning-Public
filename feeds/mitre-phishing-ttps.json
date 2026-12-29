@@ -3,7 +3,7 @@
   "feed_version": "2026.12.29-1",
   "mitre_attack_version": "20.0",
   "updated_at": "2026-12-29T15:30:00Z",
-  "author": "Ing. Alfredo Charte",
+  "author": "Alfredo Charte",
   "description": "Feed declarativo oficial de PhishEWarning con Tácticas, Técnicas y Procedimientos (TTPs) de Phishing basados en MITRE ATT&CK Enterprise v20. 100% pull-only y evaluado en local.",
   "rules": [
     {

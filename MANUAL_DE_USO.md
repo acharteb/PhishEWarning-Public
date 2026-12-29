@@ -1,6 +1,6 @@
 # Manual de Uso — PhishEWarning
 
-> **Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)**
+> **Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)**
 
 ---
 
@@ -352,6 +352,23 @@ Sigue esta regla práctica de **5 pasos**:
 
 ---
 
+## 12. Arquitectura Técnica, Lenguajes y Frameworks
+
+PhishEWarning está desarrollado con una arquitectura **Zero-Framework (JavaScript nativo sin dependencias pesadas en tiempo de ejecución)** para maximizar la velocidad, reducir la superficie de ataque y permitir auditorías directas del código fuente bajo una política CSP estricta (`script-src 'self'`):
+
+| Capa / Componente | Tecnología / Estándar utilizado | Propósito en PhishEWarning |
+| :--- | :--- | :--- |
+| **Plataforma de Extensión** | **Chrome Extensions Manifest V3 (MV3)** | Service Worker (`background.js`), Content Script aislado (`content.js`) y Side Panel nativo (`ui/sidepanel.html`). |
+| **Lenguaje Principal** | **JavaScript moderno (ES2022 / ES Modules nativos)** | Motor de riesgo 0–100, analizadores locales (`analyzers/*.js`), lógica del Panel Lateral y exportación forense sin *bundlers* ni transpiladores. |
+| **Framework UI / Frontend** | **Zero-Framework (Vanilla JS + DOM API segura)** | Cero frameworks pesados (sin React/Angular/jQuery en *runtime*); construcción estricta con `document.createElement` y `textContent` (cero `innerHTML` / `eval` — resistente a XSS). |
+| **Interfaz y Estilos** | **HTML5 semántico + CSS3 + SVG puro** | Panel Lateral adaptable al tema nativo de Chrome (`prefers-color-scheme`, variables CSS, Flexbox/Grid) y gráfica de torta SVG sin librerías externas. |
+| **APIs Nativas del Navegador** | **Chrome MV3 & Web APIs** | `chrome.sidePanel`, `chrome.identity` (OAuth 2.0 `gmail.readonly`), `chrome.storage` (`local`/`session`), `chrome.notifications`, `chrome.management` (opcional), `MutationObserver`, `Canvas 2D` y `BarcodeDetector`. |
+| **Librería Local Empaquetada** | **`jsQR` (`lib/jsQR.js`, Apache-2.0)** | Única librería de terceros incluida localmente (auditada sin `eval` ni red) como respaldo para decodificar códigos QR en `<canvas>`. |
+| **Inteligencia y SIEM** | **JSON declarativo (anti-ReDoS), MITRE ATT&CK STIX v20, NDJSON, CSV y XML** | Feed auto-actualizable `feeds/mitre-phishing-ttps.json`, exportación DFIR/SOC y reglas **Wazuh SIEM 4.x** (`integrations/wazuh/phishewarning_rules.xml`). |
+| **Pruebas y Automatización** | **Node.js 22, Bash, GitHub Actions y GitHub Pages** | Pruebas unitarias en Node, vigilante semanal MITRE STIX (`.github/workflows/mitre-ttp-watch.yml`) y publicación automática de releases. |
+
+---
+
 > 📖 ¿Aún no instalaste la extensión? Consulta la guía paso a paso en **[Manual de Instalación (`MANUAL_INSTALACION.md`)](./MANUAL_INSTALACION.md)**.
 
-**Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)**
+**Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)**
