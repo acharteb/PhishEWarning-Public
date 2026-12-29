@@ -51,20 +51,20 @@ Las infecciones originadas desde el correo electrónico suelen provenir de cuatr
 
 ### 2.4 ¿Cuál es la probabilidad de descargar malware usando PhishEWarning? (Defensa en Profundidad)
 
-En ciberseguridad **no existe el 0 % de riesgo**, pero combinar **PhishEWarning v3.3** con los controles recomendados en el panel reduce drásticamente la probabilidad de que un usuario descargue y ejecute malware proveniente del correo:
+En ciberseguridad **no existe el 0 % de riesgo**, pero combinar **PhishEWarning v3.4** con los controles recomendados en el panel reduce drásticamente la probabilidad de que un usuario descargue y ejecute malware proveniente del correo:
 
 | Nivel de protección del usuario | Reducción frente al phishing que evade Gmail/Outlook | Riesgo residual estimado |
 | :--- | :---: | :---: |
 | **1. Solo Gmail / Outlook por defecto** *(sin extensión ni hardening)* | Base (0 % adicional) | **Alto (~15 % – 25 %)** de los ataques dirigidos/modernos que cruzan el filtro |
-| **2. Con PhishEWarning v3.3** *(respetando alertas Naranja y Rojo)* | **~75 % – 85 %** de reducción | **Moderado-Bajo (~5 % – 10 %)** |
-| **3. PhishEWarning v3.3 + Higiene Chrome 7/7 + Escáner de descargas (VT4Browsers / Defender / AV)** | **~90 % – 95 %** de reducción | **Muy bajo (~1 % – 5 %)** |
+| **2. Con PhishEWarning v3.4** *(respetando alertas Naranja y Rojo)* | **~75 % – 85 %** de reducción | **Moderado-Bajo (~5 % – 10 %)** |
+| **3. PhishEWarning v3.4 + Higiene Chrome 7/7 + Escáner de descargas (VT4Browsers / Defender / AV)** | **~90 % – 95 %** de reducción | **Muy bajo (~1 % – 5 %)** |
 
 *(Estimación de arquitectura defensiva —no garantía absoluta—, ya que el resultado real depende siempre de respetar las alertas).*
 
 #### Vectores cubiertos casi por completo
 - **Adjuntos maliciosos y evasión:** `.exe`, `.iso`, `.vhd`, `.one`, `.lnk`, `.hta`, `.js`, `.ps1`, `.docm`/`.xlsm`, doble extensión, **HTML/SVG Smuggling** y **`.zip`/`.rar` con contraseña**.
 - **Ingeniería social moderna (2025–2026):** **ClickFix (`Win+R` + PowerShell)**, **Callback Phishing / AnyDesk / TeamViewer**, **Quishing QR** (decodificado localmente con `BarcodeDetector` + `jsQR`, sin falsos positivos en firmas corporativas), **Open Redirects**, homógrafos Punycode y enlaces a formularios/nubes abusadas.
-- **Robo de sesión y cuentas comprometidas:** **Device Code / OAuth (`T1528`)**, **AiTM (`T1557`)**, **MFA Fatigue (`T1621`)** y monitoreo Zero-Trust de contactos conocidos (**`T1078` / `T1534`**).
+- **Robo de sesión y fraude BEC:** **Device Code / OAuth (`T1528`)**, **AiTM (`T1557`)**, **MFA Fatigue (`T1621`)** y detección Zero-Trust de fraude **BEC (`T1534` / `T1078`)** en el 100 % de los correos sin exclusiones.
 
 #### ¿De dónde proviene el ~1 % – 5 % de riesgo residual?
 Ninguna extensión 100 % local puede eliminar por sí sola cuatro escenarios límite:
@@ -322,9 +322,8 @@ Para integrarse de forma natural y mantener máxima protección frente a nuevas 
   2. **Notificaciones de Chrome:** alertas nativas del navegador ante correos peligrosos o Chrome desactualizado.
   3. **Popup flotante en bandeja (`Tienes X/Y en Warning`):** aviso discreto en la esquina inferior derecha cuando existen correos Rojos visibles (desaparece automáticamente al eliminarlos o al apagar este interruptor).
   4. **Franja discreta dentro del correo:** línea compacta no invasiva de una sola fila encima de correos en Naranja o Rojo al abrirlos, con acceso directo a **`Detalles`**.
-- **Política Zero-Trust y Monitoreo BEC (igual que v2.8.0 — sin omisiones):**
-  - **Validación completa siempre activa:** PhishEWarning **nunca omite el análisis ni baja a `0/100`** ningún correo, incluso si proviene de un contacto conocido, porque una cuenta legítima puede ser comprometida por atacantes (*Business Email Compromise*).
-  - Al registrar un contacto o dominio corporativo en **`Ajustes → Monitoreo Zero-Trust (BEC)`**, si algún correo suyo dispara señales reales de riesgo (`>= 25 pts`), PhishEWarning conserva el puntaje completo y añade la alerta **`MITRE T1078 / T1534` (posible cuenta comprometida de remitente conocido)** para que verifiques por otro canal.
+- **Política Zero-Trust Pura (sin exclusiones ni listas blancas):**
+  - **Validación completa siempre activa:** PhishEWarning **nunca omite el análisis ni baja a `0/100`** ningún correo y no mantiene listas blancas por remitente ni dominio. Todos los correos sin excepción son monitoreados y evaluados íntegramente contra los 4 módulos y las 16 TTPs de MITRE ATT&CK (incluyendo fraude BEC `T1534 / T1078`).
 - **Limpieza automática al cerrar el correo:** Cuando cierras un mensaje y vuelves a la bandeja de entrada, la pestaña **Reporte** vuelve a su estado limpio hasta que abras el siguiente correo.
 
 ---

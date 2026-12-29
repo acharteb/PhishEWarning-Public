@@ -1,19 +1,19 @@
-# PhishEWarning — Descarga Oficial y Manual de Uso
+# PhishEWarning — Descarga Oficial, Presentación y Manual de Instalación
 
 > **Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)**
 
-Extensión de Google Chrome (**Manifest V3**, **100 % local / Zero-Trust**) para **Gmail** y **Outlook Web**. Detecta phishing, ataques homógrafos, *Open Redirects*, *Quishing* (con decodificador local `BarcodeDetector + jsQR` sin falsos positivos en firmas corporativas), fallos **SPF / DKIM / DMARC**, **16 TTPs de MITRE ATT&CK v20.0** auto-actualizables y genera **Log Forense / SOC (30 días)** compatible con **Wazuh SIEM**.
+Extensión de Google Chrome (**Manifest V3**, **100 % local / Zero-Trust sin exclusiones**) para **Gmail** y **Outlook Web**. Evalúa **todos los correos sin excepción** contra cabeceras **SPF / DKIM / DMARC**, homógrafos, *Open Redirects*, *Quishing* (con decodificador local `BarcodeDetector + jsQR` sin falsos positivos en firmas corporativas), **16 TTPs de MITRE ATT&CK v20.0** auto-actualizables y genera **Log Forense / SOC (30 días)** compatible con **Wazuh SIEM**.
 
-![Vista previa de PhishEWarning](./docs/preview-phishewarning.jpg)
+![Bandeja de entrada con PhishEWarning v3.4.0](./docs/screenshots/01-bandeja-semaforo-popup.png)
 
 ---
 
-## Descarga Rápida (Última Versión: `v3.3.1`)
+## Descarga y Guías Interactivas (Última Versión: `v3.4.0`)
 
-- 📦 **[Descargar PhishEWarning v3.3.1 (.zip)](https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip)** *(paquete oficial listo para instalar en Chrome + Manual incluido)*
-- 🌐 **[Abrir Manual Interactivo de Instalación y Uso (Web)](https://acharteb.github.io/PhishEWarning-Public/)**
-- 📖 **[Manual de Instalación paso a paso](./MANUAL_INSTALACION.md)** *(para personas sin conocimientos técnicos)*
-- 📘 **[Manual de Uso y Criterio de Clasificación 0–100](./MANUAL_DE_USO.md)**
+- 📦 **[Descargar PhishEWarning v3.4.0 (.zip)](https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip)** *(paquete oficial listo para instalar en Chrome + ambos manuales HTML con capturas incluidos)*
+- 🎯 **[Presentación Interactiva y Guía de Uso v3.4.0 (Web con Capturas Reales)](https://acharteb.github.io/PhishEWarning-Public/)** *(modo documento y modo diapositivas con teclado `← →`)*
+- 🛠️ **[Manual de Instalación Paso a Paso (Web para Personas No Técnicas)](https://acharteb.github.io/PhishEWarning-Public/instalacion.html)**
+- 📖 **[Manual de Instalación (.md)](./MANUAL_INSTALACION.md)** · 📘 **[Manual de Uso (.md)](./MANUAL_DE_USO.md)**
 
 ---
 

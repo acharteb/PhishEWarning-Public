@@ -1,4 +1,4 @@
-# Manual de Instalación y Uso — PhishEWarning
+# Manual de Instalación — PhishEWarning
 
 > **Todos los derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)**
 

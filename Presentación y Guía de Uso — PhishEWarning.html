@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishEWarning v3.4.0 — Presentación Interactiva y Guía de Uso | By Alfredo Charte</title>
+  <meta name="description" content="Presentación completa de funcionalidades, arquitectura Zero-Trust, MITRE ATT&CK v20 auto-actualizable, Quishing QR local, Log SOC/Wazuh y capturas reales de PhishEWarning v3.4.0." />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f7;
+      --border: #dde2ea;
+      --border-strong: #c4ccd8;
+      --text: #161a20;
+      --text-2: #434d5c;
+      --muted: #647082;
+      --accent: #c5221f;
+      --accent-soft: #fce8e6;
+      --accent-border: #f6c4bf;
+      --blue: #1a56db;
+      --blue-soft: #eef4ff;
+      --blue-border: #c5d8fc;
+      --green: #137333;
+      --green-soft: #e6f4ea;
+      --green-border: #b6dfc1;
+      --amber: #9a5b00;
+      --amber-soft: #fef6e4;
+      --amber-border: #f3d695;
+      --code-bg: #edf1f6;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 6px 20px rgba(16, 24, 40, 0.05);
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #111316;
+      --surface: #1a1d22;
+      --surface-alt: #22262d;
+      --border: #2d323b;
+      --border-strong: #3d4450;
+      --text: #eef1f6;
+      --text-2: #c1c8d3;
+      --muted: #8f99a8;
+      --accent: #f28b82;
+      --accent-soft: rgba(234, 67, 53, 0.16);
+      --accent-border: rgba(242, 139, 130, 0.36);
+      --blue: #8ab4f8;
+      --blue-soft: rgba(138, 180, 248, 0.14);
+      --blue-border: rgba(138, 180, 248, 0.34);
+      --green: #81c995;
+      --green-soft: rgba(52, 168, 83, 0.16);
+      --green-border: rgba(129, 201, 149, 0.34);
+      --amber: #fdd663;
+      --amber-soft: rgba(251, 188, 4, 0.14);
+      --amber-border: rgba(253, 214, 99, 0.34);
+      --code-bg: #252a32;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* Barra superior */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar__inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 11px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .brand__shield {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .brand__sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .topbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn--primary { color: #111316; }
+    .btn--primary:hover { filter: brightness(1.06); background: var(--accent); }
+    .btn--active {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue);
+    }
+
+    /* Barra de navegación de diapositivas (visible en Modo Presentación) */
+    .deck-bar {
+      display: none;
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 10px;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.22);
+      align-items: center;
+      gap: 10px;
+    }
+    body.deck-mode .deck-bar { display: inline-flex; }
+    .deck-bar__counter {
+      font-family: var(--mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-2);
+      min-width: 72px;
+      text-align: center;
+    }
+
+    /* Contenedor de slides / secciones */
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 26px 20px 80px;
+      display: grid;
+      grid-template-columns: 224px minmax(0, 1fr);
+      gap: 26px;
+      align-items: start;
+    }
+    body.deck-mode .shell {
+      grid-template-columns: 1fr;
+      max-width: 1040px;
+      padding-bottom: 100px;
+    }
+    body.deck-mode .sidebar { display: none; }
+
+    .sidebar {
+      position: sticky;
+      top: 70px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+    }
+    .sidebar__title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .nav-list a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 12.8px;
+      color: var(--text-2);
+    }
+    .nav-list a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      min-width: 18px;
+    }
+    .sidebar__sep { height: 1px; background: var(--border); margin: 12px 0; }
+    .sidebar__foot { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+    .slides { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+    .slide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+    }
+    body.deck-mode .slide { display: none; min-height: 70vh; }
+    body.deck-mode .slide.is-current { display: block; }
+
+    .slide--hero { border-top: 4px solid var(--accent); }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+    .slide h1 {
+      margin: 0 0 12px;
+      font-size: 32px;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+    }
+    .slide h2 {
+      margin: 0 0 12px;
+      font-size: 23px;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+    .slide h3 {
+      margin: 16px 0 8px;
+      font-size: 16px;
+      color: var(--text);
+    }
+    .lead {
+      font-size: 15.8px;
+      color: var(--text-2);
+      margin: 0 0 18px;
+      max-width: 72ch;
+    }
+    .slide p { margin: 0 0 12px; color: var(--text-2); }
+
+    .author-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-2);
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 6px;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px;
+    }
+    .kpi__val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+    }
+    .kpi__val--red { color: var(--accent); }
+    .kpi__val--green { color: var(--green); }
+    .kpi__val--blue { color: var(--blue); }
+    .kpi__label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Split layout texto + captura real */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+      gap: 24px;
+      align-items: start;
+      margin-top: 14px;
+    }
+    .split--reverse {
+      grid-template-columns: minmax(260px, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    .shot-frame {
+      margin: 0;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+      box-shadow: var(--shadow);
+    }
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: zoom-in;
+    }
+    .shot-frame figcaption {
+      padding: 9px 12px;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .card-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mini-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 14px 15px;
+    }
+    .mini-card h4 {
+      margin: 0 0 6px;
+      font-size: 14.2px;
+      color: var(--text);
+    }
+    .mini-card p {
+      margin: 0;
+      font-size: 13.3px;
+      color: var(--text-2);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-2);
+    }
+    .pill--green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .pill--amber { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .pill--red { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .pill--blue { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); }
+
+    .changelog {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .release-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 14px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .release-row--current {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .release-ver {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .release-body strong { color: var(--text); }
+    .release-body p { margin: 4px 0 0; font-size: 13.5px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.2px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .callout {
+      padding: 12px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13.6px;
+      color: var(--text-2);
+      margin: 14px 0;
+    }
+    .callout--green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .callout--red { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .callout--blue { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); }
+
+    ul.clean { margin: 8px 0 12px; padding-left: 19px; color: var(--text-2); }
+    ul.clean li { margin-bottom: 6px; font-size: 14px; }
+
+    /* Lightbox para ampliar capturas */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 12, 16, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .split, .split--reverse { grid-template-columns: 1fr; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .card-grid, .card-grid--3 { grid-template-columns: 1fr; }
+      .release-row { grid-template-columns: 1fr; gap: 4px; }
+    }
+    @media print {
+      .topbar, .sidebar, .deck-bar, .lightbox { display: none !important; }
+      .shell { display: block; padding: 0; }
+      .slide { display: block !important; box-shadow: none; break-inside: avoid; margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__shield" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5v5.8c0 5.1 3.4 9.8 8 10.7 4.6-.9 8-5.6 8-10.7V5.5L12 2z" fill="#c5221f"/>
+            <path d="M11 7h2v6h-2V7zm0 8h2v2h-2v-2z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>PhishEWarning</span>
+        <span class="brand__sub">v3.4.0 · By Alfredo Charte</span>
+      </div>
+      <div class="topbar__actions">
+        <button type="button" class="btn" id="deckToggleBtn" title="Alternar entre vista documento y diapositivas con teclado">Modo Presentación</button>
+        <a class="btn" href="./Manual de Instalación — PhishEWarning.html">Manual de Instalación</a>
+        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.4.0</a>
+        <button type="button" class="btn" id="themeToggle">Tema Oscuro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" aria-label="Navegación de secciones">
+      <p class="sidebar__title">Presentación v3.4.0</p>
+      <ul class="nav-list">
+        <li><a href="#s1"><span class="nav-num">01</span> Resumen Ejecutivo</a></li>
+        <li><a href="#s2"><span class="nav-num">02</span> Versión v3.4.0 y Cambios</a></li>
+        <li><a href="#s3"><span class="nav-num">03</span> Riesgo y Defensa en Profundidad</a></li>
+        <li><a href="#s4"><span class="nav-num">04</span> Bandeja, Semáforo y Alerta</a></li>
+        <li><a href="#s5"><span class="nav-num">05</span> Reporte Técnico, SPF y QR</a></li>
+        <li><a href="#s6"><span class="nav-num">06</span> Motor MITRE ATT&amp;CK v20</a></li>
+        <li><a href="#s7"><span class="nav-num">07</span> Higiene Chrome y Descargas</a></li>
+        <li><a href="#s8"><span class="nav-num">08</span> Laboratorio Forense Local</a></li>
+        <li><a href="#s9"><span class="nav-num">09</span> Log SOC y Wazuh SIEM</a></li>
+        <li><a href="#s10"><span class="nav-num">10</span> Ajustes, Tema y Descarga</a></li>
+      </ul>
+      <div class="sidebar__sep"></div>
+      <div class="sidebar__foot">
+        <strong>Clic en cualquier captura</strong> para verla en pantalla completa.<br /><br />
+        <strong>Autor:</strong> Ing. Alfredo Charte
+      </div>
+    </aside>
+
+    <main class="slides" id="slidesContainer">
+
+      <!-- SLIDE 01: PORTADA -->
+      <section class="slide slide--hero" id="s1" data-slide="1">
+        <p class="kicker">01 · Presentación de Producto y Guía de Uso</p>
+        <h1>PhishEWarning — Detector Local Zero-Trust para Gmail y Outlook Web</h1>
+        <p class="lead">
+          Extensión de Google Chrome (<strong>Manifest V3</strong>) diseñada bajo principios estrictos de <strong>Zero-Trust sin exclusiones</strong> y <strong>privacidad 100 % local</strong>. Evalúa cada correo en tiempo real contra cabeceras criptográficas, URLs/QR, evasión y <strong>16 técnicas MITRE ATT&amp;CK v20 auto-actualizables</strong>, integrándose con <strong>VirusTotal</strong> y <strong>Wazuh SIEM</strong>.
+        </p>
+        <div class="author-bar">
+          <span><strong>Todos los Derechos reservados: Ing. Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
+          <span>Versión actual: <strong>v3.4.0</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi__val kpi__val--green">100 %</div>
+            <div class="kpi__label">Análisis local (cero contenido enviado a la nube)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__val kpi__val--red">0</div>
+            <div class="kpi__label">Exclusiones o listas blancas (Zero-Trust estricto)</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__val kpi__val--blue">16 TTPs</div>
+            <div class="kpi__label">MITRE ATT&amp;CK v20 con auto-actualización pull-only</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi__val">90–95 %</div>
+            <div class="kpi__label">Reducción estimada de riesgo de malware por correo</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 02: VERSIÓN ACTUAL Y CHANGELOG -->
+      <section class="slide" id="s2" data-slide="2">
+        <p class="kicker">02 · Versión Actual y Novedades</p>
+        <h2>¿Qué incluye la última versión <code>v3.4.0</code>?</h2>
+        <p>Evolución documentada de la herramienta para garantizar transparencia técnica en auditorías, despliegues corporativos y uso personal:</p>
+        <div class="changelog">
+          <div class="release-row release-row--current">
+            <div class="release-ver">v3.4.0<br /><span class="pill pill--red">Actual</span></div>
+            <div class="release-body">
+              <strong>Zero-Trust Puro sin Exclusiones + Documentación Dual con Capturas Reales</strong>
+              <p>Se elimina por completo cualquier lista blanca o monitoreo de remitentes conocidos: todos los correos sin excepción son evaluados íntegramente bajo los 4 módulos y las 16 TTPs de MITRE ATT&amp;CK. Documentación separada en <em>Manual de Instalación</em> y <em>Presentación Interactiva</em> con capturas reales de cada vista.</p>
+            </div>
+          </div>
+          <div class="release-row">
+            <div class="release-ver">v3.3.1</div>
+            <div class="release-body">
+              <strong>Feed MITRE ATT&amp;CK Público (HTTP 200) y Distribución Sincronizada</strong>
+              <p>Publicación automática del feed <em>pull-only</em> en <code>PhishEWarning-Public</code>, paquete ZIP instalable actualizado en cada release y mejora de contraste sólido en notificaciones <em>toast</em>.</p>
+            </div>
+          </div>
+          <div class="release-row">
+            <div class="release-ver">v3.3.0</div>
+            <div class="release-body">
+              <strong>Decodificador QR Local Dual (<code>BarcodeDetector + jsQR</code>) sin Falsos Positivos</strong>
+              <p>Lectura 100 % local de códigos QR en correos: valida la URL extraída y marca <code>QR Verificado (+0 pts)</code> en firmas corporativas legítimas, elevando alerta solo ante QR maliciosos (<code>QUISHING_QR_URL</code>) o señuelos externos.</p>
+            </div>
+          </div>
+          <div class="release-row">
+            <div class="release-ver">v3.1 – v3.2</div>
+            <div class="release-body">
+              <strong>Re-escaneo en Vivo, Tema Nativo Chrome y Buscador SOC</strong>
+              <p>Al actualizar nuevas TTPs MITRE, re-analiza automáticamente la bandeja abierta. Sincronización automática Claro/Oscuro + 5 acentos de Chrome, buscador instantáneo en Log SOC, navegación por teclado ARIA y cambio automático a <em>Reporte</em> al abrir un correo.</p>
+            </div>
+          </div>
+          <div class="release-row">
+            <div class="release-ver">v2.0 – v3.0</div>
+            <div class="release-body">
+              <strong>Motor MITRE ATT&amp;CK v20, Log SOC (30 días), Wazuh SIEM y Higiene Chrome 7/7</strong>
+              <p>Integración de 16 técnicas MITRE, reglas Wazuh <code>100900–100911</code>, gráfica de torta de 3 categorías, auditoría de versión de Chrome, detector de escáner de descargas (VT4Browsers / McAfee) y Laboratorio Forense Base64/UTF-16LE.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03: POR QUÉ VERIFICAR + DEFENSA EN PROFUNDIDAD -->
+      <section class="slide" id="s3" data-slide="3">
+        <p class="kicker">03 · Ciberseguridad Defensiva y Defensa en Profundidad</p>
+        <h2>¿Por qué verificar cada correo y cuánto reduce el riesgo de malware?</h2>
+        <p>Más del <strong>80–90 % de las intrusiones con intervención humana</strong> comienzan en un correo electrónico (robo de credenciales, ransomware, infostealers, fraude BEC). Hoy los atacantes combinan <strong>Quishing (QR)</strong>, <strong>ClickFix (Win+R / PowerShell)</strong>, <strong>HTML Smuggling</strong>, <strong>OAuth Device Code</strong> y <strong>cuentas legítimas comprometidas</strong> para evadir filtros perimetrales.</p>
+
+        <div class="card-grid card-grid--3">
+          <div class="mini-card">
+            <h4>Principales vectores de infección</h4>
+            <p>Adjuntos HTML/SVG/ZIP con contraseña, enlaces homógrafos Punycode, Open Redirects en dominios confiables, QR maliciosos y suplantación de mesas de ayuda IT.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Reducción estimada: 90 % – 95 %</h4>
+            <p>Combinando PhishEWarning Zero-Trust + Chrome actualizado + Higiene 7/7 + Escáner de descargas (VT4Browsers/McAfee) + hábitos defensivos.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Riesgo residual realista: ~1 % – 5 %</h4>
+            <p>Ninguna herramienta ofrece 0 % absoluto frente a vulnerabilidades <em>zero-day</em>, cuentas internas ya comprometidas sin enlaces o ingeniería social pura fuera del correo.</p>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Capa de Defensa</th>
+              <th>Qué detiene</th>
+              <th>Cómo participa PhishEWarning v3.4.0</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Identidad y Cabeceras</strong></td>
+              <td>Spoofing de dominio, Reply-To fraudulento, fallos SPF/DKIM/DMARC.</td>
+              <td>Lectura local de cabeceras reales vía Gmail API (solo lectura) sin exponer el correo.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Enlaces, QR y TTPs MITRE</strong></td>
+              <td>Homógrafos, Open Redirects, Quishing, ClickFix, OAuth/AiTM, BEC, Prompt Injection.</td>
+              <td>Motor 0–100 + decodificador QR local + 16 reglas MITRE ATT&amp;CK v20 auto-actualizables.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Navegador y Descargas</strong></td>
+              <td>Exploits en Chrome, descargas silenciosas y adjuntos con malware.</td>
+              <td>Auditoría de versión Chrome, Escáner de Descargas (VT4Browsers / McAfee) y Checklist 7/7.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Visibilidad SOC / DFIR</strong></td>
+              <td>Campañas dirigidas, respuesta lenta a incidentes y falta de trazabilidad.</td>
+              <td>Log SOC local (30 días) + exportación nativa NDJSON a Wazuh SIEM (reglas <code>100900–100911</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 04: BANDEJA, SEMÁFORO Y POPUP -->
+      <section class="slide" id="s4" data-slide="4">
+        <p class="kicker">04 · Experiencia en Bandeja de Entrada (Gmail y Outlook Web)</p>
+        <h2>Semáforo en Tiempo Real, Franja Discreta y Aviso Reactivo</h2>
+        <p>Sin abrir un correo sospechoso, PhishEWarning clasifica cada fila de tu bandeja (incluyendo Spam) en 3 niveles claros, muestra una franja de 1 sola línea al leer correos riesgosos y activa un aviso discreto únicamente cuando existen correos <strong>Rojos</strong>:</p>
+        <div class="card-grid card-grid--3" style="margin-bottom: 16px;">
+          <div class="mini-card">
+            <span class="pill pill--green">Verde · 0 – 24 pts</span>
+            <h4 style="margin-top:8px;">Seguro / Sin anomalías</h4>
+            <p>Sin indicadores relevantes. En firmas electrónicas con QR legítimo, se valida localmente como <code>QR Verificado (+0 pts)</code>.</p>
+          </div>
+          <div class="mini-card">
+            <span class="pill pill--amber">Naranja · 25 – 59 pts</span>
+            <h4 style="margin-top:8px;">Sospechoso / Revisar</h4>
+            <p>Anomalías moderadas (ej. <code>SPF softfail</code>, discrepancia <code>Reply-To</code>, lenguaje de urgencia o BEC). Se registra en Log SOC.</p>
+          </div>
+          <div class="mini-card">
+            <span class="pill pill--red">Rojo · 60 – 100 pts</span>
+            <h4 style="margin-top:8px;">Peligro Crítico</h4>
+            <p>Alto riesgo de phishing/malware (Punycode, ClickFix, Quishing, fallo DMARC). Activa popup reactivo <em>«Tienes X/Y en Warning»</em>.</p>
+          </div>
+        </div>
+        <figure class="shot-frame">
+          <img src="./docs/screenshots/01-bandeja-semaforo-popup.png" alt="Captura real de PhishEWarning en la bandeja de entrada: etiquetas Verde, Naranja y Rojo, franja de una línea en lectura y popup reactivo Tienes 2/1,482 en Warning." />
+          <figcaption>Captura real: semáforo nativo en bandeja, franja no invasiva en lectura (<code>100/100</code>) y popup reactivo inferior derecho que desaparece automáticamente al eliminar los correos Rojos.</figcaption>
+        </figure>
+      </section>
+
+      <!-- SLIDE 05: REPORTE TÉCNICO + QR INTELIGENTE -->
+      <section class="slide" id="s5" data-slide="5">
+        <p class="kicker">05 · Panel Lateral — Pestaña «Reporte»</p>
+        <h2>Desglose Técnico por Módulo, Cabeceras y QR Inteligente</h2>
+        <div class="split">
+          <div>
+            <p>Al abrir cualquier correo (o pulsar el escudo rojo), el Panel Lateral cambia automáticamente a la pestaña <strong>Reporte</strong> y al cerrar el correo limpia la vista para evitar confusiones.</p>
+            <h3>Qué ves en cada bloque del Reporte</h3>
+            <ul class="clean">
+              <li><strong>Puntuación 0–100 y 4 submódulos:</strong> <code>Cabeceras</code>, <code>URLs / QR</code>, <code>Contenido</code> y <code>MITRE</code> para entender exactamente de dónde proviene el riesgo.</li>
+              <li><strong>Autenticación SPF / DKIM / DMARC:</strong> semáforo criptográfico real + identidades <code>From</code>, <code>Reply-To</code> y <code>Return-Path</code> + botón <strong>VirusTotal ↗</strong> (consulta únicamente el dominio, nunca el contenido).</li>
+              <li><strong>Hallazgos técnicos con etiquetas MITRE:</strong> cada alerta explica en lenguaje claro qué se detectó, cuántos puntos suma y su ID de técnica (ej. <code>MITRE T1204.002</code>).</li>
+              <li><strong>URLs desactivadas (<em>defanged</em>):</strong> todos los enlaces se muestran seguros (<code>hxxps://dominio[.]xyz</code>) para prevenir clics accidentales.</li>
+              <li><strong>QR Inteligente (<code>BarcodeDetector + jsQR</code>):</strong> decodifica códigos QR 100 % en local. Si el QR lleva a la web corporativa del remitente o a una URL limpia, muestra <strong>QR Verificado (+0 pts)</strong>; si apunta a un dominio malicioso, eleva <code>QUISHING_QR_URL</code>.</li>
+            </ul>
+          </div>
+          <figure class="shot-frame">
+            <img src="./docs/screenshots/02-reporte-phishing-mitre.png" alt="Captura real del Panel Lateral en modo oscuro mostrando un correo de peligro 100/100 con SPF/DKIM/DMARC FAIL y MITRE T1204.002." />
+            <figcaption>Captura real (Tema Oscuro Chrome): Reporte crítico <code>100/100</code> con 4 métricas, SPF/DKIM/DMARC FAIL, VirusTotal y hallazgo <code>MITRE T1204.002</code>.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SLIDE 06: MOTOR MITRE ATT&CK v20 AUTO-ACTUALIZABLE -->
+      <section class="slide" id="s6" data-slide="6">
+        <p class="kicker">06 · Cobertura MITRE ATT&amp;CK v20 (Auto-Actualizable)</p>
+        <h2>16 Técnicas de Phishing Evaluadas en Cada Correo Sin Excepción</h2>
+        <p>El motor declarativo descarga automáticamente nuevas reglas verificadas cada <strong>12 horas</strong> (en modo <em>pull-only</em> desde el feed público, sin enviar jamás datos del usuario) y <strong>re-analiza en vivo la bandeja abierta</strong> cuando llegan nuevas TTPs:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID MITRE</th>
+              <th>Táctica</th>
+              <th>Amenaza / Procedimiento Detectado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>T1566.001</code></td><td>Initial Access</td><td>Spearphishing Attachment (adjuntos peligrosos, doble extensión, macros, ISO/LNK)</td></tr>
+            <tr><td><code>T1566.002</code></td><td>Initial Access</td><td>Spearphishing Link, Homógrafos Punycode, Open Redirects y Quishing (QR)</td></tr>
+            <tr><td><code>T1566.003</code></td><td>Initial Access</td><td>Spearphishing via Service (abuso de Google Docs, SharePoint, Canva, DocuSign)</td></tr>
+            <tr><td><code>T1566.004</code></td><td>Initial Access</td><td>Spearphishing Voice / Callback Phishing (TOAD — falsas facturas con teléfono)</td></tr>
+            <tr><td><code>T1598.004</code></td><td>Reconnaissance</td><td>Señuelos de buzón de voz / llamadas perdidas para robo de credenciales</td></tr>
+            <tr><td><code>T1528</code></td><td>Credential Access</td><td>OAuth Consent Phishing y Device Code Phishing (<code>devicelogin</code>)</td></tr>
+            <tr><td><code>T1621</code></td><td>Credential Access</td><td>MFA Fatigue / Bombardeo de notificaciones y robo de códigos OTP</td></tr>
+            <tr><td><code>T1557 / T1539</code></td><td>Credential Access</td><td>Adversary-in-the-Middle (AiTM) y robo de cookies de sesión</td></tr>
+            <tr><td><code>T1204.002</code></td><td>Execution</td><td><strong>ClickFix / Fake CAPTCHA</strong> (engaño para presionar <code>Win+R</code> y ejecutar comandos)</td></tr>
+            <tr><td><code>T1219</code></td><td>Command &amp; Control</td><td>Abuso de herramientas de acceso remoto (AnyDesk, TeamViewer, ScreenConnect)</td></tr>
+            <tr><td><code>T1027.006 / .009</code></td><td>Defense Evasion</td><td>HTML / SVG Smuggling y archivos comprimidos protegidos con contraseña</td></tr>
+            <tr><td><code>T1534 / T1078</code></td><td>Lateral Movement</td><td><strong>BEC / Fraude de transferencia</strong> (cambios urgentes de cuenta bancaria / IBAN)</td></tr>
+            <tr><td><code>T1698</code></td><td>Execution (v20)</td><td><strong>Indirect Prompt Injection IA</strong> (instrucciones ocultas contra asistentes IA)</td></tr>
+            <tr><td><code>T1656</code></td><td>Defense Evasion</td><td>Impersonation (suplantación de Mesa de Ayuda IT, RRHH o marca corporativa)</td></tr>
+          </tbody>
+        </table>
+        <div class="callout callout--blue">
+          <strong>Seguridad del motor:</strong> El actualizador MITRE solo acepta reglas JSON declarativas validadas contra ataques ReDoS (cero <code>eval</code>, cero <code>new Function</code>, cero código remoto ejecutable).
+        </div>
+      </section>
+
+      <!-- SLIDE 07: HIGIENE CHROME + ESCÁNER DE DESCARGAS + VERSIÓN CHROME -->
+      <section class="slide" id="s7" data-slide="7">
+        <p class="kicker">07 · Protección del Navegador (Postura de Seguridad)</p>
+        <h2>Higiene de Chrome (7/7), Escáner de Descargas y Auditoría de Versión</h2>
+        <div class="split split--reverse">
+          <figure class="shot-frame">
+            <img src="./docs/screenshots/03-higiene-chrome-auditoria.png" alt="Captura real del Panel Lateral en modo claro mostrando alertas de Escáner de Descargas, Chrome desactualizado en gravedad crítica y checklist de Higiene de Chrome." />
+            <figcaption>Captura real (Tema Claro Chrome): alertas proactivas cuando falta un escáner de descargas, Chrome está desactualizado o faltan pasos de higiene. Se ocultan solas al pasar a Verde.</figcaption>
+          </figure>
+          <div>
+            <p>PhishEWarning no solo inspecciona correos: también audita la postura defensiva de tu navegador y <strong>oculta automáticamente cada tarjeta</strong> en cuanto queda protegida (Verde) para mantener tu pantalla limpia:</p>
+            <ul class="clean">
+              <li><strong>Auditor de Escáner de Descargas:</strong> verifica si Chrome cuenta con protección multi-motor para archivos descargados (<strong>VirusTotal VT4Browsers + Google TI</strong> o <strong>McAfee WebAdvisor</strong>). Si no detecta ninguno, explica los riesgos y ofrece instalación en 1 clic.</li>
+              <li><strong>Auditoría de Versión de Google Chrome:</strong> compara tu versión instalada contra la estable oficial. Tolera hasta 1 versión mayor detrás (Verde y oculta); si el rezago es mayor, lanza alerta de gravedad <strong>MEDIA</strong> o <strong>CRÍTICA</strong> (parches <em>zero-day</em>).</li>
+              <li><strong>Checklist Guiado de Higiene de Chrome (7 controles):</strong>
+                <ol style="margin-top:6px; padding-left:18px; font-size:13.5px;">
+                  <li>Actualizar Google Chrome a la última versión.</li>
+                  <li>Activar <em>Protección mejorada</em> en Navegación segura.</li>
+                  <li>Activar <em>Usar siempre conexiones seguras (HTTPS)</em>.</li>
+                  <li>Configurar DNS seguro con bloqueo de malware (ej. Cloudflare DoH).</li>
+                  <li>Limitar optimizadores de JavaScript en sitios desconocidos.</li>
+                  <li>Endurecer descargas (preguntar ubicación), popups y notificaciones.</li>
+                  <li>Ejecutar Verificación de seguridad y depurar extensiones.</li>
+                </ol>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 08: LABORATORIO FORENSE LOCAL -->
+      <section class="slide" id="s8" data-slide="8">
+        <p class="kicker">08 · Panel Lateral — Pestaña «Lab»</p>
+        <h2>Laboratorio Forense 100 % Local (URLs y Base64 / PowerShell)</h2>
+        <div class="split">
+          <div>
+            <p>Pensado tanto para usuarios curiosos como para analistas SOC que reciben un enlace sospechoso por WhatsApp, Teams o un código QR y desean inspeccionarlo <strong>sin hacer ninguna petición de red</strong>:</p>
+            <h3>1. Inspector Local de URLs (v2.0 Open Redirect)</h3>
+            <ul class="clean">
+              <li>Pega cualquier enlace y PhishEWarning desenmascara redirecciones ocultas (<code>?url=</code>, <code>?q=</code>, <code>?redirect=</code>, <code>?dest=</code>, <code>?to=</code>).</li>
+              <li>Analiza recursivamente el destino real detectando <strong>Punycode (<code>xn--</code>)</strong>, alfabetos mixtos, IPs directas, TLDs de alto riesgo y exceso de subdominios.</li>
+              <li>Muestra la URL desactivada (<code>hxxps://...</code>) y un botón directo a <strong>VirusTotal ↗</strong>.</li>
+            </ul>
+            <h3>2. Decodificador Base64 / UTF-16LE (PowerShell / Sysmon)</h3>
+            <ul class="clean">
+              <li>Decodifica en local comandos ofuscados (<code>powershell -EncodedCommand</code>), típicos de ataques <strong>ClickFix</strong>.</li>
+              <li>Detecta automáticamente codificación <code>UTF-16LE</code> o <code>UTF-8</code> y resalta etiquetas rojas de <strong>IOC</strong> (<code>DownloadString</code>, <code>Net.WebClient</code>, <code>ExecutionPolicy Bypass</code>, <code>IEX</code>, <code>URL embebida</code>).</li>
+            </ul>
+          </div>
+          <figure class="shot-frame">
+            <img src="./docs/screenshots/04-laboratorio-forense.png" alt="Captura real del Laboratorio Forense analizando un Open Redirect con Punycode y decodificando un comando PowerShell en Base64 con badges de IOC." />
+            <figcaption>Captura real: Inspector URL desenmascarando un Open Redirect hacia Punycode (<code>70/100</code>) y Decodificador Base64 detectando 4 IOCs de PowerShell.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SLIDE 09: LOG SOC Y WAZUH SIEM -->
+      <section class="slide" id="s9" data-slide="9">
+        <p class="kicker">09 · Panel Lateral — Pestaña «Log SOC» e Integración SIEM</p>
+        <h2>Bitácora Forense (30 días), Gráfica de 3 Categorías y Wazuh SIEM</h2>
+        <div class="split split--reverse">
+          <figure class="shot-frame">
+            <img src="./docs/screenshots/05-log-soc-wazuh.png" alt="Captura real de la pestaña Log SOC con gráfica de torta de 3 categorías, buscador instantáneo, botones de exportación Wazuh/DFIR/CSV y tarjetas de incidentes." />
+            <figcaption>Captura real: Gráfica de distribución (Seguros / Sospechosos / Peligro), buscador instantáneo, exportación Wazuh/DFIR/CSV y acciones rápidas por incidente.</figcaption>
+          </figure>
+          <div>
+            <p>Registra automáticamente en almacenamiento local solo los incidentes <strong>Naranja</strong> y <strong>Rojo</strong> con retención máxima de <strong>30 días</strong> (purga automática) y <strong>sincronización en tiempo real</strong> al eliminar correos en Gmail/Outlook:</p>
+            <ul class="clean">
+              <li><strong>Gráfica de torta de 3 categorías:</strong> proporción visual exacta entre correos <em>Seguros (Verde)</em>, <em>Sospechosos (Naranja)</em> y <em>Peligro (Rojo)</em>.</li>
+              <li><strong>Buscador instantáneo y filtros:</strong> busca por remitente, asunto, dominio o técnica MITRE (ej. <code>T1528</code>, <code>BEC</code>, <code>ClickFix</code>).</li>
+              <li><strong>Fecha real del correo y acciones en 1 clic:</strong> muestra la fecha/hora original del mensaje + botones <strong>Abrir correo ↗</strong>, <strong>VirusTotal ↗</strong> y <strong>Copiar JSON Wazuh</strong>.</li>
+              <li><strong>Exportación empresarial:</strong> <code>Wazuh (.ndjson)</code>, <code>DFIR (.json)</code> y <code>SOC (.csv)</code> listos para análisis forense o ingesta SIEM.</li>
+            </ul>
+            <h3>Reglas Wazuh SIEM Incluidas (<code>integrations/wazuh/phishewarning_rules.xml</code>)</h3>
+            <table>
+              <thead><tr><th>Regla</th><th>Nivel</th><th>Disparador</th></tr></thead>
+              <tbody>
+                <tr><td><code>100901 / 100902</code></td><td>7 / 12</td><td>Correo Naranja (Sospechoso) / Rojo (Peligro Crítico)</td></tr>
+                <tr><td><code>100903 – 100906</code></td><td>11 – 13</td><td>Fallos SPF/DKIM/DMARC, Homógrafos, HTML Smuggling, Quishing</td></tr>
+                <tr><td><code>100907</code></td><td>14</td><td>Correlación de campaña dirigida (3+ Rojos en 5 minutos)</td></tr>
+                <tr><td><code>100908 – 100911</code></td><td>12 – 14</td><td>TOAD/SaaS, OAuth/AiTM/MFA, ClickFix/RAT/Prompt Injection IA, BEC Zero-Trust</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: AJUSTES, TEMA NATIVO Y DESCARGA -->
+      <section class="slide" id="s10" data-slide="10">
+        <p class="kicker">10 · Personalización, Control de Alertas y Descarga Oficial</p>
+        <h2>Ajustes Limpios, Tema Nativo de Chrome y Cero Exclusiones</h2>
+        <div class="split">
+          <div>
+            <p>La pestaña <strong>Ajustes</strong> centraliza el control del motor MITRE, la apariencia y las notificaciones, manteniendo intacta la política <strong>100 % Zero-Trust sin exclusiones</strong>:</p>
+            <ul class="clean">
+              <li><strong>Motor MITRE ATT&amp;CK (TTPs):</strong> muestra la versión activa (<code>ATT&amp;CK v20.0</code>), cantidad de reglas (<code>16 TTPs</code>), origen (<code>Feed remoto GitHub</code>), última revisión y botón <strong>Actualizar TTPs</strong> bajo demanda.</li>
+              <li><strong>Apariencia sincronizada con Chrome:</strong> modo <code>Automático</code> (cambia en tiempo real si cambias el tema de Chrome), <code>Claro (#ffffff)</code> u <code>Oscuro (#202124)</code> + 5 colores de acento.</li>
+              <li><strong>Control granular de Notificaciones y Popups:</strong> enciende o apaga individualmente las notificaciones de Chrome, el popup flotante en bandeja y la franja dentro del correo sin desactivar jamás el análisis Zero-Trust.</li>
+            </ul>
+            <div class="callout callout--green" style="margin-top:18px;">
+              <strong>¿Listo para proteger tu bandeja de entrada?</strong><br />
+              Descarga el paquete oficial <code>v3.4.0</code> y sigue la guía paso a paso para personas no técnicas.
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+                <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar PhishEWarning v3.4.0 (.zip)</a>
+                <a class="btn" href="./Manual de Instalación — PhishEWarning.html">Abrir Manual de Instalación ↗</a>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:16px;">
+              <strong>Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.4.0 · 100 % Local · Zero-Trust.
+            </p>
+          </div>
+          <figure class="shot-frame">
+            <img src="./docs/screenshots/06-ajustes-mitre-tema.png" alt="Captura real de la pestaña Ajustes con Motor MITRE ATT&CK v20 conectado al feed remoto, Apariencia Tema Chrome y controles de Notificaciones y Popups." />
+            <figcaption>Captura real: Pestaña Ajustes con estado en vivo del feed MITRE ATT&amp;CK v20, tema sincronizado con Chrome y control de notificaciones.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Controles de Modo Presentación -->
+  <div class="deck-bar" role="region" aria-label="Navegación de diapositivas">
+    <button type="button" class="btn" id="prevSlideBtn" aria-label="Diapositiva anterior">← Anterior</button>
+    <span class="deck-bar__counter" id="slideCounter">1 / 10</span>
+    <button type="button" class="btn" id="nextSlideBtn" aria-label="Siguiente diapositiva">Siguiente →</button>
+  </div>
+
+  <!-- Lightbox de capturas -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de captura">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const savedTheme = localStorage.getItem('pew_docs_theme');
+
+      function applyTheme(mode) {
+        root.setAttribute('data-theme', mode);
+        if (themeBtn) themeBtn.textContent = mode === 'dark' ? 'Tema Claro' : 'Tema Oscuro';
+      }
+      applyTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('pew_docs_theme', next);
+          applyTheme(next);
+        });
+      }
+
+      // Modo Presentación (Diapositivas con teclado ← →) vs Modo Documento
+      const slides = Array.from(document.querySelectorAll('.slide[data-slide]'));
+      const deckBtn = document.getElementById('deckToggleBtn');
+      const prevBtn = document.getElementById('prevSlideBtn');
+      const nextBtn = document.getElementById('nextSlideBtn');
+      const counter = document.getElementById('slideCounter');
+      let currentIdx = 0;
+
+      function showSlide(idx) {
+        currentIdx = Math.max(0, Math.min(slides.length - 1, idx));
+        slides.forEach((s, i) => s.classList.toggle('is-current', i === currentIdx));
+        if (counter) counter.textContent = `${currentIdx + 1} / ${slides.length}`;
+        if (prevBtn) prevBtn.disabled = currentIdx === 0;
+        if (nextBtn) nextBtn.disabled = currentIdx === slides.length - 1;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function toggleDeckMode(forceState) {
+        const enable = typeof forceState === 'boolean' ? forceState : !document.body.classList.contains('deck-mode');
+        document.body.classList.toggle('deck-mode', enable);
+        if (deckBtn) {
+          deckBtn.classList.toggle('btn--active', enable);
+          deckBtn.textContent = enable ? 'Vista Documento' : 'Modo Presentación';
+        }
+        if (enable) showSlide(currentIdx);
+      }
+
+      if (deckBtn) deckBtn.addEventListener('click', () => toggleDeckMode());
+      if (prevBtn) prevBtn.addEventListener('click', () => showSlide(currentIdx - 1));
+      if (nextBtn) nextBtn.addEventListener('click', () => showSlide(currentIdx + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (lightbox && lightbox.classList.contains('open')) {
+          if (e.key === 'Escape') lightbox.classList.remove('open');
+          return;
+        }
+        if (!document.body.classList.contains('deck-mode')) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+          e.preventDefault();
+          showSlide(currentIdx + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          showSlide(currentIdx - 1);
+        } else if (e.key === 'Escape') {
+          toggleDeckMode(false);
+        }
+      });
+
+      // Lightbox al hacer clic en cualquier captura real
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      document.querySelectorAll('.shot-frame img').forEach((img) => {
+        img.addEventListener('click', () => {
+          if (!lightbox || !lightboxImg) return;
+          lightboxImg.src = img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('open');
+        });
+      });
+      if (lightbox) {
+        lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Instalación — PhishEWarning v3.4.0 | By Alfredo Charte</title>
+  <meta name="description" content="Guía paso a paso para personas no técnicas: descarga, instalación, configuración opcional de Gmail API y actualización de PhishEWarning v3.4.0 en Google Chrome." />
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f1f3f6;
+      --border: #dfe3ea;
+      --border-strong: #c8cfd9;
+      --text: #181c22;
+      --text-2: #464f5d;
+      --muted: #667080;
+      --accent: #c5221f;
+      --accent-soft: #fce8e6;
+      --accent-border: #f6c4bf;
+      --blue: #1a56db;
+      --blue-soft: #eef4ff;
+      --blue-border: #c7d9fd;
+      --green: #137333;
+      --green-soft: #e6f4ea;
+      --green-border: #b7dfc2;
+      --amber: #9a5b00;
+      --amber-soft: #fef6e4;
+      --amber-border: #f4d898;
+      --code-bg: #eef1f5;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 4px 16px rgba(16, 24, 40, 0.04);
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #121417;
+      --surface: #1b1e23;
+      --surface-alt: #23272e;
+      --border: #2e333c;
+      --border-strong: #3e4551;
+      --text: #edf0f5;
+      --text-2: #c0c7d1;
+      --muted: #9099a6;
+      --accent: #f28b82;
+      --accent-soft: rgba(234, 67, 53, 0.16);
+      --accent-border: rgba(242, 139, 130, 0.36);
+      --blue: #8ab4f8;
+      --blue-soft: rgba(138, 180, 248, 0.14);
+      --blue-border: rgba(138, 180, 248, 0.34);
+      --green: #81c995;
+      --green-soft: rgba(52, 168, 83, 0.16);
+      --green-border: rgba(129, 201, 149, 0.34);
+      --amber: #fdd663;
+      --amber-soft: rgba(251, 188, 4, 0.14);
+      --amber-border: rgba(253, 214, 99, 0.34);
+      --code-bg: #262b33;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      font-size: 15px;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+
+    /* Barra superior fija */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar__inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand__badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+    }
+    .brand__meta {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 4px;
+    }
+    .topbar__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--surface-alt); text-decoration: none; }
+    .btn--primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    [data-theme="dark"] .btn--primary { color: #121417; }
+    .btn--primary:hover { filter: brightness(1.06); background: var(--accent); }
+
+    /* Layout principal */
+    .layout {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+      display: grid;
+      grid-template-columns: 230px minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Índice lateral */
+    .toc {
+      position: sticky;
+      top: 72px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .toc__title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .toc__list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .toc__list a {
+      display: block;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .toc__list a:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .toc__sep {
+      height: 1px;
+      background: var(--border);
+      margin: 12px 0;
+    }
+    .toc__meta {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Contenido */
+    .doc { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 28px 30px;
+      box-shadow: var(--shadow);
+    }
+    .hero__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .hero__lead {
+      margin: 0 0 18px;
+      color: var(--text-2);
+      font-size: 15.5px;
+      max-width: 68ch;
+    }
+    .copyright-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-2);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-2);
+    }
+    .pill--green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .pill--red { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+    .pill--blue { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+    }
+    .section__kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin: 0 0 4px;
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 20px;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .section h3 {
+      margin: 18px 0 8px;
+      font-size: 15.5px;
+    }
+    .section p { margin: 0 0 12px; color: var(--text-2); }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 14px 0 0;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 34px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 9px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .step__num {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-variant-numeric: tabular-nums;
+    }
+    [data-theme="dark"] .step__num { color: #121417; }
+    .step__body h3 { margin: 0 0 5px; font-size: 15px; color: var(--text); }
+    .step__body p { margin: 0 0 6px; font-size: 14px; }
+    .step__body p:last-child { margin-bottom: 0; }
+
+    .callout {
+      padding: 13px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin: 14px 0;
+      font-size: 13.8px;
+      color: var(--text-2);
+    }
+    .callout strong { color: var(--text); }
+    .callout--warn { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber); }
+    .callout--warn strong { color: var(--amber); }
+    .callout--green { background: var(--green-soft); border-color: var(--green-border); color: var(--green); }
+    .callout--green strong { color: var(--green); }
+    .callout--blue { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue); }
+    .callout--blue strong { color: var(--blue); }
+
+    .shot {
+      margin: 16px 0 4px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    .shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .shot figcaption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 15px;
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+    summary {
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text);
+    }
+    details p { margin: 10px 0 0; font-size: 14px; }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 20px 0 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static; }
+    }
+    @media print {
+      .topbar, .toc { display: none !important; }
+      .layout { display: block; padding: 0; }
+      .section, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__badge" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L4 5.5v5.8c0 5.1 3.4 9.8 8 10.7 4.6-.9 8-5.6 8-10.7V5.5L12 2z" fill="#c5221f"/>
+            <path d="M11 7h2v6h-2V7zm0 8h2v2h-2v-2z" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span>PhishEWarning</span>
+        <span class="brand__meta">Manual de Instalación · v3.4.0</span>
+      </div>
+      <div class="topbar__actions">
+        <a class="btn" href="./index.html">Ver Presentación y Funcionalidades ↗</a>
+        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.4.0</a>
+        <button type="button" class="btn" id="themeToggle" aria-label="Cambiar tema">Tema Oscuro</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="toc" aria-label="Índice del manual de instalación">
+      <p class="toc__title">Guía de Instalación</p>
+      <ul class="toc__list">
+        <li><a href="#requisitos">1. Requisitos previos</a></li>
+        <li><a href="#descarga">2. Descargar y descomprimir</a></li>
+        <li><a href="#instalar-chrome">3. Instalar en Google Chrome</a></li>
+        <li><a href="#verificar">4. Verificar en Gmail / Outlook</a></li>
+        <li><a href="#gmail-api">5. Activar SPF/DKIM/DMARC (Opcional)</a></li>
+        <li><a href="#actualizar">6. Cómo actualizar versiones</a></li>
+        <li><a href="#permisos">7. Permisos y privacidad local</a></li>
+        <li><a href="#faq">8. Preguntas frecuentes</a></li>
+      </ul>
+      <div class="toc__sep"></div>
+      <div class="toc__meta">
+        <strong>Versión:</strong> v3.4.0 (Zero-Trust)<br />
+        <strong>Autor:</strong> Ing. Alfredo Charte<br />
+        <strong>Costo:</strong> Gratis · 100 % Local
+      </div>
+    </aside>
+
+    <main class="doc">
+      <section class="hero">
+        <div class="hero__eyebrow">Guía Paso a Paso · Nivel Principiante</div>
+        <h1>Manual de Instalación — PhishEWarning</h1>
+        <p class="hero__lead">
+          Instala <strong>PhishEWarning - Detector Local</strong> en Google Chrome en menos de 3 minutos, sin conocimientos técnicos ni programas externos. Protege tu bandeja de Gmail y Outlook Web analizando el 100 % de los correos en tu propia computadora.
+        </p>
+        <div class="copyright-strip">
+          <span><strong>Todos los Derechos reservados: Ing. Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
+          <span>Última revisión: v3.4.0 · Diciembre 2026</span>
+        </div>
+        <div class="pill-row">
+          <span class="pill pill--green">100 % Privacidad Local</span>
+          <span class="pill pill--red">Zero-Trust sin exclusiones</span>
+          <span class="pill pill--blue">Chrome Manifest V3</span>
+          <span class="pill">Gmail &amp; Outlook Web</span>
+        </div>
+      </section>
+
+      <section class="section" id="requisitos">
+        <p class="section__kicker">Paso 1</p>
+        <h2>Requisitos Previos</h2>
+        <p>Antes de empezar, confirma que cuentas con lo siguiente:</p>
+        <ul>
+          <li><strong>Google Chrome actualizado</strong> (o navegador basado en Chromium como Microsoft Edge o Brave en Windows, macOS o Linux).</li>
+          <li><strong>Una cuenta de correo</strong> abierta en el navegador: <code>mail.google.com</code> (Gmail) o <code>outlook.office.com</code> (Outlook Web).</li>
+          <li><strong>Cero cuentas adicionales obligatorias:</strong> la extensión funciona de inmediato en modo local sin registro ni suscripciones.</li>
+        </ul>
+        <div class="callout callout--green">
+          <strong>Garantía de privacidad:</strong> PhishEWarning jamás envía el cuerpo de tus correos, asuntos, remitentes ni archivos adjuntos a servidores externos. Todo el motor corre dentro de tu navegador.
+        </div>
+      </section>
+
+      <section class="section" id="descarga">
+        <p class="section__kicker">Paso 2</p>
+        <h2>Descargar y Descomprimir el Paquete Oficial</h2>
+        <div class="step-list">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div class="step__body">
+              <h3>Descarga el archivo ZIP oficial (v3.4.0)</h3>
+              <p>Haz clic en el botón rojo <strong>Descargar ZIP v3.4.0</strong> en la barra superior (o desde <a href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">PhishEWarning-latest.zip</a>). Se guardará en tu carpeta de <em>Descargas</em>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div class="step__body">
+              <h3>Elige una carpeta fija donde vivirá la extensión</h3>
+              <p>Crea una carpeta permanente que <strong>no vayas a borrar</strong>, por ejemplo:</p>
+              <p>• Windows: <code>C:\Users\TuUsuario\Documentos\PhishEWarning</code><br />
+                 • macOS / Linux: <code>~/Documentos/PhishEWarning</code></p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div class="step__body">
+              <h3>Extrae todo el contenido del ZIP en esa carpeta</h3>
+              <p>Haz clic derecho sobre <code>PhishEWarning-latest.zip</code> → <strong>Extraer todo...</strong> (en macOS basta con hacer doble clic). Verifica que dentro de la carpeta final puedas ver el archivo <code>manifest.json</code>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="callout callout--warn">
+          <strong>Importante:</strong> No elimines ni muevas esa carpeta después de instalar la extensión, porque Google Chrome lee los archivos desde esa ubicación cada vez que abre el navegador.
+        </div>
+      </section>
+
+      <section class="section" id="instalar-chrome">
+        <p class="section__kicker">Paso 3</p>
+        <h2>Cargar PhishEWarning en Google Chrome</h2>
+        <div class="step-list">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div class="step__body">
+              <h3>Abre el administrador de extensiones</h3>
+              <p>Abre una pestaña nueva en Google Chrome, escribe <code>chrome://extensions</code> en la barra de direcciones y presiona <strong>Enter</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div class="step__body">
+              <h3>Activa el "Modo de desarrollador"</h3>
+              <p>En la esquina superior derecha de la pantalla, enciende el interruptor llamado <strong>Modo de desarrollador</strong> (<em>Developer mode</em>). Al activarlo aparecerán 3 botones nuevos arriba a la izquierda.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div class="step__body">
+              <h3>Haz clic en "Cargar descomprimida"</h3>
+              <p>Pulsa el botón <strong>Cargar descomprimida</strong> (<em>Load unpacked</em>) y selecciona la carpeta que descomprimiste en el Paso 2 (la carpeta que contiene <code>manifest.json</code>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">4</div>
+            <div class="step__body">
+              <h3>Fija el escudo rojo en tu barra de Chrome</h3>
+              <p>Haz clic en el ícono de la pieza de rompecabezas (Extensiones) junto a la barra de direcciones y pulsa el ícono de chincheta (<strong>Fijar</strong>) al lado de <strong>PhishEWarning - Detector Local</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="verificar">
+        <p class="section__kicker">Paso 4</p>
+        <h2>Comprobar que Está Funcionando en tu Correo</h2>
+        <p>Abre o recarga (<code>F5</code>) tu pestaña de <strong>Gmail</strong> o <strong>Outlook Web</strong>. Verás inmediatamente las etiquetas discretas tipo semáforo (<strong>Verde</strong>, <strong>Naranja</strong>, <strong>Rojo</strong>) en cada fila de la bandeja. Al hacer clic en el escudo rojo de Chrome se abrirá el <strong>Panel Lateral</strong> con el análisis completo.</p>
+        <figure class="shot">
+          <img src="./screenshots/01-bandeja-semaforo-popup.png" alt="Captura real de PhishEWarning funcionando en la bandeja de entrada con semáforo Verde, Naranja y Rojo, franja de lectura y aviso reactivo." />
+          <figcaption>Resultado inmediato tras instalar: semáforo discreto en cada correo, franja no invasiva en lectura y aviso reactivo solo si existen correos Rojos.</figcaption>
+        </figure>
+        <div class="callout callout--blue">
+          <strong>¿Quieres aprender a usar cada pestaña y módulo?</strong> Revisa la <a href="./index.html"><strong>Presentación Interactiva y Guía de Uso v3.4.0</strong></a> con capturas detalladas de Reporte, Laboratorio Forense, Log SOC (Wazuh), Higiene Chrome y Ajustes.
+        </div>
+      </section>
+
+      <section class="section" id="gmail-api">
+        <p class="section__kicker">Paso 5 · Opcional (Recomendado en Gmail)</p>
+        <h2>Activar Verificación Criptográfica SPF / DKIM / DMARC (Gmail API)</h2>
+        <p>Sin este paso, PhishEWarning ya analiza URLs, QR, texto, adjuntos y los 16 TTPs de MITRE ATT&amp;CK. Si además deseas leer las cabeceras criptográficas reales (<code>SPF</code>, <code>DKIM</code>, <code>DMARC</code>, <code>Reply-To</code>, <code>Return-Path</code>) en Gmail mediante OAuth 2.0 de <strong>solo lectura</strong>, sigue estos pasos una sola vez:</p>
+        <div class="step-list">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div class="step__body">
+              <h3>Copia el ID de tu extensión instalada</h3>
+              <p>En <code>chrome://extensions</code>, busca la tarjeta de <strong>PhishEWarning</strong> y copia la cadena de 32 letras que aparece en <strong>ID:</strong> (ejemplo: <code>abcdefghijklmnopabcdefghijklmnop</code>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div class="step__body">
+              <h3>Crea un proyecto gratuito en Google Cloud Console</h3>
+              <p>Ingresa a <a href="https://console.cloud.google.com/" target="_blank" rel="noopener noreferrer">console.cloud.google.com</a>, crea un proyecto llamado <code>PhishEWarning-Local</code>, ve a <strong>API y servicios → Biblioteca</strong> y habilita <strong>Gmail API</strong>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div class="step__body">
+              <h3>Configura la Pantalla de Consentimiento OAuth</h3>
+              <p>En <strong>API y servicios → Pantalla de consentimiento de OAuth</strong>, elige tipo <strong>Externo</strong>, ingresa tu correo como usuario de prueba (<em>Test users</em>) y añade únicamente el alcance <code>https://www.googleapis.com/auth/gmail.readonly</code>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">4</div>
+            <div class="step__body">
+              <h3>Crea el ID de cliente OAuth para "Extensión de Chrome"</h3>
+              <p>Ve a <strong>Credenciales → Crear credenciales → ID de cliente de OAuth</strong>, elige tipo de aplicación <strong>Extensión de Chrome</strong>, pega tu ID de 32 letras del Paso 1 y copia el <code>Client ID</code> generado (termina en <code>.apps.googleusercontent.com</code>).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">5</div>
+            <div class="step__body">
+              <h3>Pega tu Client ID en manifest.json y recarga</h3>
+              <p>Abre el archivo <code>manifest.json</code> con el Bloc de notas, reemplaza <code>TU_CLIENT_ID_AQUI.apps.googleusercontent.com</code> por tu Client ID, guarda el archivo y pulsa el ícono circular <strong>↻ Recargar</strong> en <code>chrome://extensions</code>. Luego haz clic en <strong>Conectar Gmail</strong> dentro del Panel Lateral.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="actualizar">
+        <p class="section__kicker">Paso 6</p>
+        <h2>Cómo Actualizar PhishEWarning a una Nueva Versión</h2>
+        <p>Las reglas de detección MITRE ATT&amp;CK se actualizan <strong>automáticamente cada 12 horas</strong> sin que hagas nada. Cuando se publique una nueva versión de la extensión (por ejemplo, de <code>v3.3.1</code> a <code>v3.4.0</code>):</p>
+        <div class="step-list">
+          <div class="step">
+            <div class="step__num">1</div>
+            <div class="step__body">
+              <h3>Descarga el último ZIP oficial</h3>
+              <p>Descarga nuevamente <a href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">PhishEWarning-latest.zip</a>.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">2</div>
+            <div class="step__body">
+              <h3>Reemplaza los archivos en la misma carpeta</h3>
+              <p>Descomprime y sobrescribe los archivos en tu carpeta fija de PhishEWarning (si configuraste tu propio <code>client_id</code> en <code>manifest.json</code>, vuelve a pegarlo antes de recargar).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step__num">3</div>
+            <div class="step__body">
+              <h3>Recarga la extensión y tu pestaña de correo</h3>
+              <p>En <code>chrome://extensions</code> pulsa <strong>↻ Recargar</strong> en la tarjeta de PhishEWarning y recarga Gmail/Outlook con <code>F5</code>. Tu Log SOC y preferencias se conservan automáticamente.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="permisos">
+        <p class="section__kicker">Paso 7</p>
+        <h2>Permisos Mínimos (Principio de Mínimo Privilegio)</h2>
+        <p>PhishEWarning solicita exclusivamente los permisos indispensables para funcionar en local:</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Permiso / Host</th>
+              <th>Para qué se utiliza</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sidePanel</code></td>
+              <td>Mostrar el Panel Lateral nativo de Chrome junto a tu correo.</td>
+            </tr>
+            <tr>
+              <td><code>storage</code></td>
+              <td>Guardar localmente el Log SOC (máx. 30 días), caché de reglas MITRE, checklist de Higiene Chrome y preferencias de tema/alertas.</td>
+            </tr>
+            <tr>
+              <td><code>identity</code></td>
+              <td>Autenticación OAuth 2.0 opcional de solo lectura para consultar cabeceras SPF/DKIM/DMARC en Gmail API.</td>
+            </tr>
+            <tr>
+              <td><code>notifications</code></td>
+              <td>Mostrar alertas nativas de Chrome ante correos críticos (se puede apagar desde <strong>Ajustes</strong>).</td>
+            </tr>
+            <tr>
+              <td><code>management</code> <em>(opcional)</em></td>
+              <td>Solo se solicita si pulsas <em>Verificar</em> en el auditor de Escáner de Descargas para comprobar si tienes VT4Browsers o McAfee WebAdvisor activos.</td>
+            </tr>
+            <tr>
+              <td><code>mail.google.com</code> · <code>outlook.office.com</code> · <code>gmail.googleapis.com</code></td>
+              <td>Dominios estrictamente limitados a tu bandeja de correo y lectura de metadatos. No accede a ningún otro sitio web.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section" id="faq">
+        <p class="section__kicker">Paso 8</p>
+        <h2>Preguntas Frecuentes de Instalación</h2>
+        <details>
+          <summary>Chrome me dice "No se encontró el archivo manifest.json" al cargar la carpeta</summary>
+          <p>Al descomprimir un ZIP, a veces se crea una carpeta dentro de otra carpeta (por ejemplo <code>PhishEWarning-v3.4.0/PhishEWarning-v3.4.0/</code>). Abre la subcarpeta interior hasta ver <code>manifest.json</code> y selecciona esa subcarpeta.</p>
+        </details>
+        <details>
+          <summary>¿Necesito conectar Gmail API para que funcione la extensión?</summary>
+          <p>No. Desde el primer segundo PhishEWarning evalúa localmente enlaces, Punycode, Open Redirects, códigos QR, archivos adjuntos, urgencia y las 16 técnicas MITRE ATT&amp;CK tanto en Gmail como en Outlook Web. Gmail API solo agrega las cabeceras criptográficas SPF/DKIM/DMARC.</p>
+        </details>
+        <details>
+          <summary>¿Funciona en Microsoft Edge, Brave u Opera?</summary>
+          <p>Sí. En Edge entra a <code>edge://extensions</code> (o <code>brave://extensions</code> en Brave), activa el Modo de desarrollador y carga la carpeta descomprimida exactamente igual.</p>
+        </details>
+        <details>
+          <summary>¿Puedo desactivar las notificaciones emergentes si me distraen?</summary>
+          <p>Sí. Abre el Panel Lateral → pestaña <strong>Ajustes</strong> → <strong>Notificaciones y Popups</strong> y apaga de forma independiente las notificaciones del navegador, el popup flotante o la franja de lectura. La validación Zero-Trust y el semáforo siempre siguen activos.</p>
+        </details>
+      </section>
+
+      <footer class="footer">
+        <span><strong>Todos los Derechos reservados: Ing. Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
+        <span>PhishEWarning v3.4.0 · <a href="./index.html">Presentación y Guía de Uso ↗</a></span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('themeToggle');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const saved = localStorage.getItem('pew_docs_theme');
+      function apply(mode) {
+        root.setAttribute('data-theme', mode);
+        if (btn) btn.textContent = mode === 'dark' ? 'Tema Claro' : 'Tema Oscuro';
+      }
+      apply(saved || (prefersDark ? 'dark' : 'light'));
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          localStorage.setItem('pew_docs_theme', next);
+          apply(next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
