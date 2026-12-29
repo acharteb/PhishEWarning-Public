@@ -51,13 +51,13 @@ Las infecciones originadas desde el correo electrónico suelen provenir de cuatr
 
 ### 2.4 ¿Cuál es la probabilidad de descargar malware usando PhishEWarning? (Defensa en Profundidad)
 
-En ciberseguridad **no existe el 0 % de riesgo**, pero combinar **PhishEWarning v3.4** con los controles recomendados en el panel reduce drásticamente la probabilidad de que un usuario descargue y ejecute malware proveniente del correo:
+En ciberseguridad **no existe el 0 % de riesgo**, pero combinar **PhishEWarning v3.5** con los controles recomendados en el panel reduce drásticamente la probabilidad de que un usuario descargue y ejecute malware proveniente del correo:
 
 | Nivel de protección del usuario | Reducción frente al phishing que evade Gmail/Outlook | Riesgo residual estimado |
 | :--- | :---: | :---: |
 | **1. Solo Gmail / Outlook por defecto** *(sin extensión ni hardening)* | Base (0 % adicional) | **Alto (~15 % – 25 %)** de los ataques dirigidos/modernos que cruzan el filtro |
-| **2. Con PhishEWarning v3.4** *(respetando alertas Naranja y Rojo)* | **~75 % – 85 %** de reducción | **Moderado-Bajo (~5 % – 10 %)** |
-| **3. PhishEWarning v3.4 + Higiene Chrome 7/7 + Escáner de descargas (VT4Browsers / Defender / AV)** | **~90 % – 95 %** de reducción | **Muy bajo (~1 % – 5 %)** |
+| **2. Con PhishEWarning v3.5** *(respetando alertas Naranja y Rojo)* | **~75 % – 85 %** de reducción | **Moderado-Bajo (~5 % – 10 %)** |
+| **3. PhishEWarning v3.5 + Higiene Chrome 7/7 + Escáner de descargas (VT4Browsers / Defender / AV)** | **~90 % – 95 %** de reducción | **Muy bajo (~1 % – 5 %)** |
 
 *(Estimación de arquitectura defensiva —no garantía absoluta—, ya que el resultado real depende siempre de respetar las alertas).*
 
@@ -324,6 +324,10 @@ Para integrarse de forma natural y mantener máxima protección frente a nuevas 
   4. **Franja discreta dentro del correo:** línea compacta no invasiva de una sola fila encima de correos en Naranja o Rojo al abrirlos, con acceso directo a **`Detalles`**.
 - **Política Zero-Trust Pura (sin exclusiones ni listas blancas):**
   - **Validación completa siempre activa:** PhishEWarning **nunca omite el análisis ni baja a `0/100`** ningún correo y no mantiene listas blancas por remitente ni dominio. Todos los correos sin excepción son monitoreados y evaluados íntegramente contra los 4 módulos y las 16 TTPs de MITRE ATT&CK (incluyendo fraude BEC `T1534 / T1078`).
+- **Panel Lateral Inteligente (Auto-minimizado fuera del correo + Auto-apertura en `Reporte`):**
+  - **Fuera de Gmail / Outlook Web:** Si cambias a otra pestaña o navegas a una URL diferente, PhishEWarning **oculta automáticamente** el Panel Lateral para liberar el 100 % de tu pantalla.
+  - **Al abrir cualquier correo:** Al regresar a Gmail u Outlook Web y abrir un correo (con clic o tecla `Enter`), el Panel Lateral se **activa automáticamente en la pestaña `Reporte`** para mostrar el veredicto (**Seguro**, **Sospechoso** o **Peligro**).
+  - **Ciclo interactivo al cerrar:** Si cierras el Panel Lateral intencionalmente (`×`) para leer a pantalla completa, permanece cerrado sin interrumpirte; el ciclo se repite automáticamente la próxima vez que abras otro correo.
 - **Limpieza automática al cerrar el correo:** Cuando cierras un mensaje y vuelves a la bandeja de entrada, la pestaña **Reporte** vuelve a su estado limpio hasta que abras el siguiente correo.
 
 ---

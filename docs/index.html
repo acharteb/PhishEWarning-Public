@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhishEWarning v3.4.0 — Presentación Interactiva y Guía de Uso | By Alfredo Charte</title>
-  <meta name="description" content="Presentación completa de funcionalidades, arquitectura Zero-Trust, MITRE ATT&CK v20 auto-actualizable, Quishing QR local, Log SOC/Wazuh y capturas reales de PhishEWarning v3.4.0." />
+  <title>PhishEWarning v3.5.0 — Presentación Interactiva y Guía de Uso | By Alfredo Charte</title>
+  <meta name="description" content="Presentación completa de funcionalidades, arquitectura Zero-Trust, MITRE ATT&CK v20 auto-actualizable, Quishing QR local, Log SOC/Wazuh y capturas reales de PhishEWarning v3.5.0." />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -523,12 +523,12 @@
           </svg>
         </span>
         <span>PhishEWarning</span>
-        <span class="brand__sub">v3.4.0 · By Alfredo Charte</span>
+        <span class="brand__sub">v3.5.0 · By Alfredo Charte</span>
       </div>
       <div class="topbar__actions">
         <button type="button" class="btn" id="deckToggleBtn" title="Alternar entre vista documento y diapositivas con teclado">Modo Presentación</button>
         <a class="btn" href="./instalacion.html">Manual de Instalación</a>
-        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.4.0</a>
+        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.5.0</a>
         <button type="button" class="btn" id="themeToggle">Tema Oscuro</button>
       </div>
     </div>
@@ -536,10 +536,10 @@
 
   <div class="shell">
     <aside class="sidebar" aria-label="Navegación de secciones">
-      <p class="sidebar__title">Presentación v3.4.0</p>
+      <p class="sidebar__title">Presentación v3.5.0</p>
       <ul class="nav-list">
         <li><a href="#s1"><span class="nav-num">01</span> Resumen Ejecutivo</a></li>
-        <li><a href="#s2"><span class="nav-num">02</span> Versión v3.4.0 y Cambios</a></li>
+        <li><a href="#s2"><span class="nav-num">02</span> Versión v3.5.0 y Cambios</a></li>
         <li><a href="#s3"><span class="nav-num">03</span> Riesgo y Defensa en Profundidad</a></li>
         <li><a href="#s4"><span class="nav-num">04</span> Bandeja, Semáforo y Alerta</a></li>
         <li><a href="#s5"><span class="nav-num">05</span> Reporte Técnico, SPF y QR</a></li>
@@ -567,7 +567,7 @@
         </p>
         <div class="author-bar">
           <span><strong>Todos los Derechos reservados: Ing. Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
-          <span>Versión actual: <strong>v3.4.0</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
+          <span>Versión actual: <strong>v3.5.0</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
         </div>
         <div class="kpi-grid">
           <div class="kpi">
@@ -592,11 +592,18 @@
       <!-- SLIDE 02: VERSIÓN ACTUAL Y CHANGELOG -->
       <section class="slide" id="s2" data-slide="2">
         <p class="kicker">02 · Versión Actual y Novedades</p>
-        <h2>¿Qué incluye la última versión <code>v3.4.0</code>?</h2>
+        <h2>¿Qué incluye la última versión <code>v3.5.0</code>?</h2>
         <p>Evolución documentada de la herramienta para garantizar transparencia técnica en auditorías, despliegues corporativos y uso personal:</p>
         <div class="changelog">
           <div class="release-row release-row--current">
-            <div class="release-ver">v3.4.0<br /><span class="pill pill--red">Actual</span></div>
+            <div class="release-ver">v3.5.0<br /><span class="pill pill--red">Actual</span></div>
+            <div class="release-body">
+              <strong>Panel Lateral Inteligente y Reactivo (Auto-Minimizado + Auto-Apertura en Reporte)</strong>
+              <p>El Panel Lateral se minimiza/oculta automáticamente cuando navegas fuera de Gmail u Outlook Web para liberar el 100 % de la pantalla. Al volver al correo y abrir cualquier mensaje (incluso si lo cerraste manualmente antes), se reactiva de inmediato en la pestaña <strong>Reporte</strong> para mostrar el veredicto (<em>Seguro, Sospechoso o Peligro</em>).</p>
+            </div>
+          </div>
+          <div class="release-row">
+            <div class="release-ver">v3.4.0</div>
             <div class="release-body">
               <strong>Zero-Trust Puro sin Exclusiones + Documentación Dual con Capturas Reales</strong>
               <p>Se elimina por completo cualquier lista blanca o monitoreo de remitentes conocidos: todos los correos sin excepción son evaluados íntegramente bajo los 4 módulos y las 16 TTPs de MITRE ATT&amp;CK. Documentación separada en <em>Manual de Instalación</em> y <em>Presentación Interactiva</em> con capturas reales de cada vista.</p>
@@ -659,7 +666,7 @@
             <tr>
               <th>Capa de Defensa</th>
               <th>Qué detiene</th>
-              <th>Cómo participa PhishEWarning v3.4.0</th>
+              <th>Cómo participa PhishEWarning v3.5.0</th>
             </tr>
           </thead>
           <tbody>
@@ -721,7 +728,7 @@
         <h2>Desglose Técnico por Módulo, Cabeceras y QR Inteligente</h2>
         <div class="split">
           <div>
-            <p>Al abrir cualquier correo (o pulsar el escudo rojo), el Panel Lateral cambia automáticamente a la pestaña <strong>Reporte</strong> y al cerrar el correo limpia la vista para evitar confusiones.</p>
+            <p>El Panel Lateral funciona de forma <strong>inteligente por pestaña</strong>: se <strong>minimiza automáticamente</strong> cuando cambias a otra web fuera de Gmail/Outlook, y cada vez que abres un correo (incluso si lo cerraste antes para leer a pantalla completa) se <strong>reactiva al instante en la pestaña Reporte</strong> para evaluar si es <em>Seguro</em>, <em>Sospechoso</em> o <em>Peligro</em>. Al volver a la bandeja, limpia la vista automáticamente.</p>
             <h3>Qué ves en cada bloque del Reporte</h3>
             <ul class="clean">
               <li><strong>Puntuación 0–100 y 4 submódulos:</strong> <code>Cabeceras</code>, <code>URLs / QR</code>, <code>Contenido</code> y <code>MITRE</code> para entender exactamente de dónde proviene el riesgo.</li>
@@ -874,14 +881,14 @@
             </ul>
             <div class="callout callout--green" style="margin-top:18px;">
               <strong>¿Listo para proteger tu bandeja de entrada?</strong><br />
-              Descarga el paquete oficial <code>v3.4.0</code> y sigue la guía paso a paso para personas no técnicas.
+              Descarga el paquete oficial <code>v3.5.0</code> y sigue la guía paso a paso para personas no técnicas.
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-                <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar PhishEWarning v3.4.0 (.zip)</a>
+                <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar PhishEWarning v3.5.0 (.zip)</a>
                 <a class="btn" href="./instalacion.html">Abrir Manual de Instalación ↗</a>
               </div>
             </div>
             <p style="font-size:12.5px; color:var(--muted); margin-top:16px;">
-              <strong>Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.4.0 · 100 % Local · Zero-Trust.
+              <strong>Todos los Derechos reservados: Ing. Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.5.0 · 100 % Local · Zero-Trust.
             </p>
           </div>
           <figure class="shot-frame">
