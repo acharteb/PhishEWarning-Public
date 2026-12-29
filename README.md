@@ -4,14 +4,14 @@
 
 Extensión de Google Chrome (**Manifest V3**, **100 % local / Zero-Trust sin exclusiones**) para **Gmail** y **Outlook Web**. Evalúa **todos los correos sin excepción** contra cabeceras **SPF / DKIM / DMARC**, homógrafos, *Open Redirects*, *Quishing* (con decodificador local `BarcodeDetector + jsQR` sin falsos positivos en firmas corporativas), **16 TTPs de MITRE ATT&CK v20.0** auto-actualizables y genera **Log Forense / SOC (30 días)** compatible con **Wazuh SIEM**.
 
-![Bandeja de entrada con PhishEWarning v3.5.0](./docs/screenshots/01-bandeja-semaforo-popup.png)
+![Bandeja de entrada con PhishEWarning v3.5.1](./docs/screenshots/01-bandeja-semaforo-popup.png)
 
 ---
 
-## Descarga y Guías Interactivas (Última Versión: `v3.5.0`)
+## Descarga y Guías Interactivas (Última Versión: `v3.5.1`)
 
-- 📦 **[Descargar PhishEWarning v3.5.0 (.zip)](https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip)** *(paquete oficial listo para instalar en Chrome + ambos manuales HTML con capturas incluidos)*
-- 🎯 **[Presentación Interactiva y Guía de Uso v3.5.0 (Web con Capturas Reales)](https://acharteb.github.io/PhishEWarning-Public/)** *(modo documento y modo diapositivas con teclado `← →`)*
+- 📦 **[Descargar PhishEWarning v3.5.1 (.zip)](https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip)** *(paquete oficial listo para instalar en Chrome + ambos manuales HTML con capturas incluidos)*
+- 🎯 **[Presentación Interactiva y Guía de Uso v3.5.1 (Web con Capturas Reales)](https://acharteb.github.io/PhishEWarning-Public/)** *(modo documento y modo diapositivas con teclado `← →`)*
 - 🛠️ **[Manual de Instalación Paso a Paso (Web para Personas No Técnicas)](https://acharteb.github.io/PhishEWarning-Public/instalacion.html)**
 - 📖 **[Manual de Instalación (.md)](./MANUAL_INSTALACION.md)** · 📘 **[Manual de Uso (.md)](./MANUAL_DE_USO.md)**
 
