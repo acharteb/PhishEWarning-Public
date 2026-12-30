@@ -1,7 +1,7 @@
 {
-  "latest_version": "3.6.0",
+  "latest_version": "3.6.1",
   "released_at": "2026-12-30",
   "download_url": "https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip",
   "release_notes_url": "https://acharteb.github.io/PhishEWarning-Public/#s2",
-  "highlights": "Logo oficial PhishEWarning + Escudo Visual Anti-Quishing en pantalla + Control automático de versión pública"
+  "highlights": "Endurecimiento MV3 anti-CSRF (separación de privilegios, frameId=0, HTTPS estricto) + Detección de formularios HTML embebidos y captura de contraseñas"
 }

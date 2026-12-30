@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhishEWarning v3.6.0 — Presentación Interactiva y Guía de Uso | By Alfredo Charte</title>
-  <meta name="description" content="Presentación completa de funcionalidades, arquitectura Zero-Trust, MITRE ATT&CK v20 auto-actualizable, Quishing QR local, Log SOC/Wazuh y capturas reales de PhishEWarning v3.6.0." />
+  <title>PhishEWarning v3.6.1 — Presentación Interactiva y Guía de Uso | By Alfredo Charte</title>
+  <meta name="description" content="Presentación completa de funcionalidades, arquitectura Zero-Trust, MITRE ATT&CK v20 auto-actualizable, Quishing QR local, Log SOC/Wazuh y capturas reales de PhishEWarning v3.6.1." />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -526,12 +526,12 @@
           </svg>
         </span>
         <span>PhishEWarning</span>
-        <span class="brand__sub">v3.6.0 · By Alfredo Charte</span>
+        <span class="brand__sub">v3.6.1 · By Alfredo Charte</span>
       </div>
       <div class="topbar__actions">
         <button type="button" class="btn" id="deckToggleBtn" title="Alternar entre vista documento y diapositivas con teclado">Modo Presentación</button>
         <a class="btn" href="./instalacion.html">Manual de Instalación</a>
-        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.6.0</a>
+        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.6.1</a>
         <button type="button" class="btn" id="themeToggle">Tema Oscuro</button>
       </div>
     </div>
@@ -539,10 +539,10 @@
 
   <div class="shell">
     <aside class="sidebar" aria-label="Navegación de secciones">
-      <p class="sidebar__title">Presentación v3.6.0</p>
+      <p class="sidebar__title">Presentación v3.6.1</p>
       <ul class="nav-list">
         <li><a href="#s1"><span class="nav-num">01</span> Resumen Ejecutivo</a></li>
-        <li><a href="#s2"><span class="nav-num">02</span> Versión v3.6.0 y Cambios</a></li>
+        <li><a href="#s2"><span class="nav-num">02</span> Versión v3.6.1 y Cambios</a></li>
         <li><a href="#s3"><span class="nav-num">03</span> Riesgo y Defensa en Profundidad</a></li>
         <li><a href="#s4"><span class="nav-num">04</span> Bandeja, Semáforo y Alerta</a></li>
         <li><a href="#s5"><span class="nav-num">05</span> Reporte Técnico, SPF y QR</a></li>
@@ -576,7 +576,7 @@
         </p>
         <div class="author-bar">
           <span><strong>Todos los Derechos reservados: Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
-          <span>Versión actual: <strong>v3.6.0</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
+          <span>Versión actual: <strong>v3.6.1</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
         </div>
         <div class="kpi-grid">
           <div class="kpi">
@@ -601,11 +601,18 @@
       <!-- SLIDE 02: VERSIÓN ACTUAL Y CHANGELOG -->
       <section class="slide" id="s2" data-slide="2">
         <p class="kicker">02 · Versión Actual y Novedades</p>
-        <h2>¿Qué incluye la última versión <code>v3.6.0</code>?</h2>
+        <h2>¿Qué incluye la última versión <code>v3.6.1</code>?</h2>
         <p>Evolución documentada de la herramienta para garantizar transparencia técnica en auditorías, despliegues corporativos y uso personal:</p>
         <div class="changelog">
           <div class="release-row release-row--current">
-            <div class="release-ver">v3.6.0<br /><span class="pill pill--red">Actual</span></div>
+            <div class="release-ver">v3.6.1<br /><span class="pill pill--red">Actual</span></div>
+            <div class="release-body">
+              <strong>Endurecimiento MV3 Anti-CSRF + Detección de Formularios HTML Embebidos</strong>
+              <p>Separación estricta de privilegios en el Service Worker (las acciones administrativas de Log SOC, ajustes, OAuth y actualizaciones solo aceptan mensajes del Side Panel interno), validación de marco principal (<code>frameId === 0</code>) y esquema <code>https://</code> estricto en <code>manifest.json</code>. Además, incorpora detección de <strong>formularios HTML embebidos</strong> en correos (DOM + MIME): formularios con <code>&lt;input type="password"&gt;</code> hacia dominios externos (<strong>+60 pts / Rojo</strong>, MITRE <code>T1598</code>), formularios ocultos o <code>POST</code> tipo CSRF (<strong>+35 pts</strong>, MITRE <code>T1566.002</code>) y análisis de la URL <code>action</code>.</p>
+            </div>
+          </div>
+          <div class="release-row">
+            <div class="release-ver">v3.6.0</div>
             <div class="release-body">
               <strong>Logo Oficial + Escudo Visual Anti-Quishing en Pantalla + Control de Versión Pública</strong>
               <p>Se incorpora la identidad visual oficial de PhishEWarning; un <strong>Escudo Visual Anti-Quishing</strong> que desenfoca físicamente en pantalla los códigos QR maliciosos, de correos de solo QR o bloqueados por CORS (impidiendo escanearlos con el celular, mientras deja visibles los QR legítimos de firmas corporativas) con soporte para vistas <code>/popout</code> e imágenes de carga lenta; y un <strong>verificador automático de versión pública</strong> (<em>pull-only</em>) en la barra superior y en <strong>Ajustes</strong> que avisa cuando existe una versión superior disponible.</p>
@@ -682,7 +689,7 @@
             <tr>
               <th>Capa de Defensa</th>
               <th>Qué detiene</th>
-              <th>Cómo participa PhishEWarning v3.6.0</th>
+              <th>Cómo participa PhishEWarning v3.6.1</th>
             </tr>
           </thead>
           <tbody>
@@ -897,14 +904,14 @@
             </ul>
             <div class="callout callout--green" style="margin-top:18px;">
               <strong>¿Listo para proteger tu bandeja de entrada?</strong><br />
-              Descarga el paquete oficial <code>v3.6.0</code> y sigue la guía paso a paso para personas no técnicas.
+              Descarga el paquete oficial <code>v3.6.1</code> y sigue la guía paso a paso para personas no técnicas.
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-                <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar PhishEWarning v3.6.0 (.zip)</a>
+                <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar PhishEWarning v3.6.1 (.zip)</a>
                 <a class="btn" href="./instalacion.html">Abrir Manual de Instalación ↗</a>
               </div>
             </div>
             <p style="font-size:12.5px; color:var(--muted); margin-top:16px;">
-              <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.6.0 · 100 % Local · Zero-Trust.
+              <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.6.1 · 100 % Local · Zero-Trust.
             </p>
           </div>
           <figure class="shot-frame">
@@ -976,7 +983,7 @@
           <strong>Transparencia y Seguridad:</strong> Cero telemetría, cero código remoto ejecutable y 100 % compatible con auditorías corporativas de seguridad.
         </div>
         <p style="font-size:12.5px; color:var(--muted); margin-top:14px;">
-          <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.6.0.
+          <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.6.1.
         </p>
       </section>
 
