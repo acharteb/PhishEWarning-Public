@@ -1,7 +1,7 @@
 {
-  "latest_version": "3.6.1",
+  "latest_version": "3.7.0",
   "released_at": "2026-12-30",
   "download_url": "https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip",
   "release_notes_url": "https://acharteb.github.io/PhishEWarning-Public/#s2",
-  "highlights": "Endurecimiento MV3 anti-CSRF (separación de privilegios, frameId=0, HTTPS estricto) + Detección de formularios HTML embebidos y captura de contraseñas"
+  "highlights": "Auditoría Local de Vulnerabilidades Zero-Trust (MFA/Passkeys, extensiones riesgosas, Chrome y SPF/DKIM) + Correlación en vivo con amenazas del correo (0 permisos nuevos)"
 }
