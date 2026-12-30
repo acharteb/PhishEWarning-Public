@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PhishEWarning v3.5.1 — Presentación Interactiva y Guía de Uso | By Alfredo Charte</title>
-  <meta name="description" content="Presentación completa de funcionalidades, arquitectura Zero-Trust, MITRE ATT&CK v20 auto-actualizable, Quishing QR local, Log SOC/Wazuh y capturas reales de PhishEWarning v3.5.1." />
+  <title>PhishEWarning v3.6.0 — Presentación Interactiva y Guía de Uso | By Alfredo Charte</title>
+  <meta name="description" content="Presentación completa de funcionalidades, arquitectura Zero-Trust, MITRE ATT&CK v20 auto-actualizable, Quishing QR local, Log SOC/Wazuh y capturas reales de PhishEWarning v3.6.0." />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -517,18 +517,21 @@
     <div class="topbar__inner">
       <div class="brand">
         <span class="brand__shield" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L4 5.5v5.8c0 5.1 3.4 9.8 8 10.7 4.6-.9 8-5.6 8-10.7V5.5L12 2z" fill="#c5221f"/>
-            <path d="M11 7h2v6h-2V7zm0 8h2v2h-2v-2z" fill="#ffffff"/>
+          <svg width="18" height="18" viewBox="0 0 128 128" fill="none">
+            <path d="M64 10 C42 10 25 18 16 24 C16 66 26 98 64 118 C102 98 112 66 112 24 C103 18 86 10 64 10 Z" fill="#C61E1E"/>
+            <path d="M64 10 C42 10 25 18 16 24 C16 42 18 59 23 73 L27 71 C22 57 20 42 20 26 C29 20 45 14 64 14 Z" fill="#182026"/>
+            <path d="M23 29 L64 55 L105 29 L105 36 L64 62 L23 36 Z" fill="#FFFFFF"/>
+            <path d="M58 68 L70 68 L67.8 92 L60.2 92 Z" fill="#FFFFFF"/>
+            <circle cx="64" cy="102" r="5.5" fill="#FFFFFF"/>
           </svg>
         </span>
         <span>PhishEWarning</span>
-        <span class="brand__sub">v3.5.1 · By Alfredo Charte</span>
+        <span class="brand__sub">v3.6.0 · By Alfredo Charte</span>
       </div>
       <div class="topbar__actions">
         <button type="button" class="btn" id="deckToggleBtn" title="Alternar entre vista documento y diapositivas con teclado">Modo Presentación</button>
         <a class="btn" href="./Manual de Instalación — PhishEWarning.html">Manual de Instalación</a>
-        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.5.1</a>
+        <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar ZIP v3.6.0</a>
         <button type="button" class="btn" id="themeToggle">Tema Oscuro</button>
       </div>
     </div>
@@ -536,10 +539,10 @@
 
   <div class="shell">
     <aside class="sidebar" aria-label="Navegación de secciones">
-      <p class="sidebar__title">Presentación v3.5.1</p>
+      <p class="sidebar__title">Presentación v3.6.0</p>
       <ul class="nav-list">
         <li><a href="#s1"><span class="nav-num">01</span> Resumen Ejecutivo</a></li>
-        <li><a href="#s2"><span class="nav-num">02</span> Versión v3.5.1 y Cambios</a></li>
+        <li><a href="#s2"><span class="nav-num">02</span> Versión v3.6.0 y Cambios</a></li>
         <li><a href="#s3"><span class="nav-num">03</span> Riesgo y Defensa en Profundidad</a></li>
         <li><a href="#s4"><span class="nav-num">04</span> Bandeja, Semáforo y Alerta</a></li>
         <li><a href="#s5"><span class="nav-num">05</span> Reporte Técnico, SPF y QR</a></li>
@@ -561,14 +564,19 @@
 
       <!-- SLIDE 01: PORTADA -->
       <section class="slide slide--hero" id="s1" data-slide="1">
-        <p class="kicker">01 · Presentación de Producto y Guía de Uso</p>
-        <h1>PhishEWarning — Detector Local Zero-Trust para Gmail y Outlook Web</h1>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:10px;">
+          <div style="flex:1; min-width:260px;">
+            <p class="kicker">01 · Presentación de Producto y Guía de Uso</p>
+            <h1>PhishEWarning — Detector Local Zero-Trust para Gmail y Outlook Web</h1>
+          </div>
+          <img src="./docs/logo-official.png" alt="Logo oficial PhishEWarning" style="height:78px; width:auto; border-radius:10px; background:#ffffff; padding:6px 10px; border:1px solid var(--border);" />
+        </div>
         <p class="lead">
-          Extensión de Google Chrome (<strong>Manifest V3</strong>) diseñada bajo principios estrictos de <strong>Zero-Trust sin exclusiones</strong> y <strong>privacidad 100 % local</strong>. Evalúa cada correo en tiempo real contra cabeceras criptográficas, URLs/QR, evasión y <strong>16 técnicas MITRE ATT&amp;CK v20 auto-actualizables</strong>, integrándose con <strong>VirusTotal</strong> y <strong>Wazuh SIEM</strong>.
+          Extensión de Google Chrome (<strong>Manifest V3</strong>) diseñada bajo principios estrictos de <strong>Zero-Trust sin exclusiones</strong> y <strong>privacidad 100 % local</strong>. Evalúa cada correo en tiempo real contra cabeceras criptográficas, URLs/QR (con <strong>Escudo Visual Anti-Quishing</strong> en pantalla), evasión y <strong>16 técnicas MITRE ATT&amp;CK v20 auto-actualizables</strong>, integrándose con <strong>VirusTotal</strong> y <strong>Wazuh SIEM</strong>.
         </p>
         <div class="author-bar">
           <span><strong>Todos los Derechos reservados: Alfredo Charte</strong> (Especialista IT y Ciberseguridad)</span>
-          <span>Versión actual: <strong>v3.5.1</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
+          <span>Versión actual: <strong>v3.6.0</strong> · Feed MITRE: <strong>2026.12.29-1</strong></span>
         </div>
         <div class="kpi-grid">
           <div class="kpi">
@@ -593,14 +601,21 @@
       <!-- SLIDE 02: VERSIÓN ACTUAL Y CHANGELOG -->
       <section class="slide" id="s2" data-slide="2">
         <p class="kicker">02 · Versión Actual y Novedades</p>
-        <h2>¿Qué incluye la última versión <code>v3.5.1</code>?</h2>
+        <h2>¿Qué incluye la última versión <code>v3.6.0</code>?</h2>
         <p>Evolución documentada de la herramienta para garantizar transparencia técnica en auditorías, despliegues corporativos y uso personal:</p>
         <div class="changelog">
           <div class="release-row release-row--current">
-            <div class="release-ver">v3.5.1<br /><span class="pill pill--red">Actual</span></div>
+            <div class="release-ver">v3.6.0<br /><span class="pill pill--red">Actual</span></div>
+            <div class="release-body">
+              <strong>Logo Oficial + Escudo Visual Anti-Quishing en Pantalla + Control de Versión Pública</strong>
+              <p>Se incorpora la identidad visual oficial de PhishEWarning; un <strong>Escudo Visual Anti-Quishing</strong> que desenfoca físicamente en pantalla los códigos QR maliciosos, de correos de solo QR o bloqueados por CORS (impidiendo escanearlos con el celular, mientras deja visibles los QR legítimos de firmas corporativas) con soporte para vistas <code>/popout</code> e imágenes de carga lenta; y un <strong>verificador automático de versión pública</strong> (<em>pull-only</em>) en la barra superior y en <strong>Ajustes</strong> que avisa cuando existe una versión superior disponible.</p>
+            </div>
+          </div>
+          <div class="release-row">
+            <div class="release-ver">v3.5.1</div>
             <div class="release-body">
               <strong>Buzón Limpio (Solo Semáforo sin Números) + Panel Lateral Inteligente</strong>
-              <p>Se retiraron los números de las filas de la bandeja para mostrar únicamente un <strong>punto limpio tipo semáforo</strong> (Verde, Naranja o Rojo) con el puntaje detallado en el tooltip y en <strong>Reporte</strong>. Además, el Panel Lateral se minimiza automáticamente fuera del correo y se reactiva en <strong>Reporte</strong> cada vez que abres un mensaje.</p>
+              <p>Se retiraron los números de las filas de la bandeja para mostrar únicamente un <strong>punto limpio tipo semáforo</strong> (Verde, Naranja o Rojo). Además, el Panel Lateral se minimiza automáticamente fuera del correo y se reactiva en <strong>Reporte</strong> cada vez que abres un mensaje.</p>
             </div>
           </div>
           <div class="release-row">
@@ -667,7 +682,7 @@
             <tr>
               <th>Capa de Defensa</th>
               <th>Qué detiene</th>
-              <th>Cómo participa PhishEWarning v3.5.1</th>
+              <th>Cómo participa PhishEWarning v3.6.0</th>
             </tr>
           </thead>
           <tbody>
@@ -882,14 +897,14 @@
             </ul>
             <div class="callout callout--green" style="margin-top:18px;">
               <strong>¿Listo para proteger tu bandeja de entrada?</strong><br />
-              Descarga el paquete oficial <code>v3.5.1</code> y sigue la guía paso a paso para personas no técnicas.
+              Descarga el paquete oficial <code>v3.6.0</code> y sigue la guía paso a paso para personas no técnicas.
               <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-                <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar PhishEWarning v3.5.1 (.zip)</a>
+                <a class="btn btn--primary" href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">Descargar PhishEWarning v3.6.0 (.zip)</a>
                 <a class="btn" href="./Manual de Instalación — PhishEWarning.html">Abrir Manual de Instalación ↗</a>
               </div>
             </div>
             <p style="font-size:12.5px; color:var(--muted); margin-top:16px;">
-              <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.5.1 · 100 % Local · Zero-Trust.
+              <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.6.0 · 100 % Local · Zero-Trust.
             </p>
           </div>
           <figure class="shot-frame">
@@ -961,7 +976,7 @@
           <strong>Transparencia y Seguridad:</strong> Cero telemetría, cero código remoto ejecutable y 100 % compatible con auditorías corporativas de seguridad.
         </div>
         <p style="font-size:12.5px; color:var(--muted); margin-top:14px;">
-          <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.5.1.
+          <strong>Todos los Derechos reservados: Alfredo Charte (Especialista IT y Ciberseguridad)</strong> · PhishEWarning v3.6.0.
         </p>
       </section>
 
