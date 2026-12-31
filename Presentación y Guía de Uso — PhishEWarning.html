@@ -740,26 +740,40 @@
         </table>
       </section>
 
-      <!-- SLIDE 04: BANDEJA, SEMÁFORO Y POPUP -->
+      <!-- SLIDE 04: BANDEJA, SEMÁFORO Y ESCUDOS ACTIVOS -->
       <section class="slide" id="s4" data-slide="4">
-        <p class="kicker">04 · Experiencia en Bandeja de Entrada (Gmail y Outlook Web)</p>
-        <h2>Semáforo en Tiempo Real, Franja Discreta y Aviso Reactivo</h2>
-        <p>Sin abrir un correo sospechoso, PhishEWarning clasifica cada fila de tu bandeja (incluyendo Spam) en 3 niveles claros, muestra una franja de 1 sola línea al leer correos riesgosos y activa un aviso discreto únicamente cuando existen correos <strong>Rojos</strong>:</p>
-        <div class="card-grid card-grid--3" style="margin-bottom: 16px;">
+        <p class="kicker">04 · Experiencia en Bandeja y Escudos Activos (Gmail y Outlook Web)</p>
+        <h2>Semáforo Limpio, Franja Discreta y 3 Escudos Activos en Tiempo Real</h2>
+        <p>Sin abrir un correo sospechoso, PhishEWarning clasifica cada fila de tu bandeja (incluyendo Spam) mediante un <strong>punto de color limpio</strong> (sin recargar con números), muestra una franja de 1 sola línea al leer correos riesgosos y activa un aviso discreto únicamente cuando existen correos <strong>Rojos</strong>:</p>
+        <div class="card-grid card-grid--3" style="margin-bottom: 14px;">
           <div class="mini-card">
             <span class="pill pill--green">Verde · 0 – 24 pts</span>
             <h4 style="margin-top:8px;">Seguro / Sin anomalías</h4>
-            <p>Sin indicadores relevantes. En firmas electrónicas con QR legítimo, se valida localmente como <code>QR Verificado (+0 pts)</code>.</p>
+            <p>Sin indicadores relevantes. En firmas electrónicas con QR legítimo, se valida localmente como <code>QR Verificado (+0 pts)</code> y permanece visible.</p>
           </div>
           <div class="mini-card">
             <span class="pill pill--amber">Naranja · 25 – 59 pts</span>
             <h4 style="margin-top:8px;">Sospechoso / Revisar</h4>
-            <p>Anomalías moderadas (ej. <code>SPF softfail</code>, discrepancia <code>Reply-To</code>, lenguaje de urgencia o BEC). Se registra en Log SOC.</p>
+            <p>Anomalías moderadas (<code>SPF softfail</code>, <code>Reply-To</code> distinto, formulario HTML o BEC). Se registra en Log SOC.</p>
           </div>
           <div class="mini-card">
             <span class="pill pill--red">Rojo · 60 – 100 pts</span>
             <h4 style="margin-top:8px;">Peligro Crítico</h4>
-            <p>Alto riesgo de phishing/malware (Punycode, ClickFix, Quishing, fallo DMARC). Activa popup reactivo <em>«Tienes X/Y en Warning»</em>.</p>
+            <p>Alto riesgo (Punycode, <em>Lookalike</em>, ClickFix, Quishing, formulario de contraseñas o fallo DMARC). Activa popup <em>«Tienes X/Y en Warning»</em>.</p>
+          </div>
+        </div>
+        <div class="card-grid card-grid--3" style="margin-bottom: 16px;">
+          <div class="mini-card">
+            <h4>🛡️ 1. Escudo Activo de Clics</h4>
+            <p>Si haces clic en un enlace riesgoso, frena la navegación y muestra el destino real neutralizado (<code>hxxps://...</code>), <strong>Cancelar y mantenerme seguro</strong> y <strong>Revisar en VirusTotal ↗</strong>. Bloquea <code>javascript:</code>/<code>data:</code>.</p>
+          </div>
+          <div class="mini-card">
+            <h4>📷 2. Escudo Visual Anti-Quishing</h4>
+            <p>Desenfoca y cubre en pantalla los códigos QR maliciosos para evitar escaneos accidentales con el móvil; incluye <strong>Ver reporte</strong> y <strong>Mostrar bajo mi riesgo</strong>.</p>
+          </div>
+          <div class="mini-card">
+            <h4>📋 3. Escudo Anti-ClickFix</h4>
+            <p>Si copias un comando malicioso (<code>PowerShell -enc</code>, <code>mshta</code>, <code>curl | bash</code>, <code>certutil</code>) desde un correo, alerta al instante y ofrece <strong>Vaciar portapapeles ahora</strong> en 1 clic.</p>
           </div>
         </div>
         <figure class="shot-frame">
@@ -771,17 +785,17 @@
       <!-- SLIDE 05: REPORTE TÉCNICO + QR INTELIGENTE -->
       <section class="slide" id="s5" data-slide="5">
         <p class="kicker">05 · Panel Lateral — Pestaña «Reporte»</p>
-        <h2>Desglose Técnico por Módulo, Cabeceras y QR Inteligente</h2>
+        <h2>Desglose Técnico, Lookalikes, Formularios Embebidos y QR Inteligente</h2>
         <div class="split">
           <div>
             <p>El Panel Lateral funciona de forma <strong>inteligente por pestaña</strong>: se <strong>minimiza automáticamente</strong> cuando cambias a otra web fuera de Gmail/Outlook, y cada vez que abres un correo (incluso si lo cerraste antes para leer a pantalla completa) se <strong>reactiva al instante en la pestaña Reporte</strong> para evaluar si es <em>Seguro</em>, <em>Sospechoso</em> o <em>Peligro</em>. Al volver a la bandeja, limpia la vista automáticamente.</p>
-            <h3>Qué ves en cada bloque del Reporte</h3>
+            <h3>Qué ves y cómo actuar en cada bloque del Reporte</h3>
             <ul class="clean">
-              <li><strong>Puntuación 0–100 y 4 submódulos:</strong> <code>Cabeceras</code>, <code>URLs / QR</code>, <code>Contenido</code> y <code>MITRE</code> para entender exactamente de dónde proviene el riesgo.</li>
+              <li><strong>Puntuación 0–100 y 4 submódulos:</strong> <code>Cabeceras</code>, <code>URLs / QR</code>, <code>Contenido</code> y <code>MITRE</code>, más <strong>correlación en vivo</strong> si el ataque aprovecha una debilidad local (ej. MFA débil o Chrome sin actualizar).</li>
               <li><strong>Autenticación SPF / DKIM / DMARC:</strong> semáforo criptográfico real + identidades <code>From</code>, <code>Reply-To</code> y <code>Return-Path</code> + botón <strong>VirusTotal ↗</strong> (consulta únicamente el dominio, nunca el contenido).</li>
-              <li><strong>Hallazgos técnicos con etiquetas MITRE:</strong> cada alerta explica en lenguaje claro qué se detectó, cuántos puntos suma y su ID de técnica (ej. <code>MITRE T1204.002</code>).</li>
-              <li><strong>URLs desactivadas (<em>defanged</em>):</strong> todos los enlaces se muestran seguros (<code>hxxps://dominio[.]xyz</code>) para prevenir clics accidentales.</li>
-              <li><strong>QR Inteligente (<code>BarcodeDetector + jsQR</code>):</strong> decodifica códigos QR 100 % en local. Si el QR lleva a la web corporativa del remitente o a una URL limpia, muestra <strong>QR Verificado (+0 pts)</strong>; si apunta a un dominio malicioso, eleva <code>QUISHING_QR_URL</code>.</li>
+              <li><strong>Lookalike Domains (<code>MITRE T1583.001</code>):</strong> alerta automática cuando un remitente o enlace suplanta marcas/bancos (<code>rnicrosoft.com</code>, <code>paypa1.com</code>) o el <strong>propio dominio corporativo</strong> de tu buzón (<code>CORPORATE_LOOKALIKE_DOMAIN</code>, +48 pts).</li>
+              <li><strong>Formularios HTML / CSRF embebidos:</strong> inspecciona etiquetas <code>&lt;form&gt;</code> dentro del correo (DOM y MIME) y eleva a Rojo si piden contraseña (<code>EMBEDDED_CREDENTIAL_FORM</code>, +60 pts) o envían <code>POST</code> a un dominio externo.</li>
+              <li><strong>URLs desactivadas (<em>defanged</em>) y QR Inteligente:</strong> todos los enlaces se muestran seguros (<code>hxxps://dominio[.]xyz</code>). Los QR legítimos de firmas quedan visibles (<code>QR Verificado +0 pts</code>) y los maliciosos quedan cubiertos en pantalla.</li>
             </ul>
           </div>
           <figure class="shot-frame">
@@ -826,20 +840,21 @@
         </div>
       </section>
 
-      <!-- SLIDE 07: HIGIENE CHROME + ESCÁNER DE DESCARGAS + VERSIÓN CHROME -->
+      <!-- SLIDE 07: POSTURA ZERO-TRUST, MFA, HIGIENE CHROME Y ESCÁNER DE DESCARGAS -->
       <section class="slide" id="s7" data-slide="7">
-        <p class="kicker">07 · Protección del Navegador (Postura de Seguridad)</p>
-        <h2>Higiene de Chrome (7/7), Escáner de Descargas y Auditoría de Versión</h2>
+        <p class="kicker">07 · Protección del Navegador y Postura Zero-Trust (0 permisos nuevos)</p>
+        <h2>Postura Zero-Trust y MFA, Extensiones Riesgosas y Higiene de Chrome (7/7)</h2>
         <div class="split split--reverse">
           <figure class="shot-frame">
             <img src="./docs/screenshots/03-higiene-chrome-auditoria.png" alt="Captura real del Panel Lateral en modo claro mostrando alertas de Escáner de Descargas, Chrome desactualizado en gravedad crítica y checklist de Higiene de Chrome." />
-            <figcaption>Captura real (Tema Claro Chrome): alertas proactivas cuando falta un escáner de descargas, Chrome está desactualizado o faltan pasos de higiene. Se ocultan solas al pasar a Verde.</figcaption>
+            <figcaption>Captura real (Tema Claro Chrome): alertas proactivas de postura local, escáner de descargas, versión de Chrome y checklist de higiene. Todas se ocultan automáticamente al pasar a Verde.</figcaption>
           </figure>
           <div>
-            <p>PhishEWarning no solo inspecciona correos: también audita la postura defensiva de tu navegador y <strong>oculta automáticamente cada tarjeta</strong> en cuanto queda protegida (Verde) para mantener tu pantalla limpia:</p>
+            <p>PhishEWarning audita la postura defensiva de tu navegador y cuenta con un <strong>índice local 0–100 %</strong>, y <strong>oculta automáticamente cada tarjeta</strong> en cuanto queda protegida (Verde):</p>
             <ul class="clean">
-              <li><strong>Auditor de Escáner de Descargas:</strong> verifica si Chrome cuenta con protección multi-motor para archivos descargados (<strong>VirusTotal VT4Browsers + Google TI</strong> o <strong>McAfee WebAdvisor</strong>). Si no detecta ninguno, explica los riesgos y ofrece instalación en 1 clic.</li>
-              <li><strong>Auditoría de Versión de Google Chrome:</strong> compara tu versión instalada contra la estable oficial. Tolera hasta 1 versión mayor detrás (Verde y oculta); si el rezago es mayor, lanza alerta de gravedad <strong>MEDIA</strong> o <strong>CRÍTICA</strong> (parches <em>zero-day</em>).</li>
+              <li><strong>Postura Zero-Trust y MFA (2FA / Passkeys FIDO2):</strong> detecta localmente vía WebAuthn si tu dispositivo soporta <strong>Passkeys / biometría</strong>, ofrece accesos directos a <strong>Google Security ↗</strong> y <strong>Microsoft Security ↗</strong>, evalúa tu nivel MFA (<code>Sin MFA</code> · <code>SMS</code> · <code>App TOTP</code> · <code>Passkey FIDO2</code>) y <strong>correlaciona en vivo</strong> tu postura cuando abres un correo de robo de credenciales o AiTM.</li>
+              <li><strong>Auditor de Extensiones Riesgosas y Escáner de Descargas:</strong> usando el mismo permiso opcional <code>management</code>, comprueba si cuentas con <strong>VT4Browsers + Google TI</strong> o <strong>McAfee WebAdvisor</strong> y alerta solo si detecta otras extensiones instaladas fuera de tienda (<em>sideload</em>) o con permisos invasivos (<code>debugger</code>, <code>proxy</code>, <code>cookies + &lt;all_urls&gt;</code>).</li>
+              <li><strong>Auditoría de Versión de Google Chrome:</strong> compara contra la estable oficial (tolera hasta 1 versión mayor atrás en Verde y oculta; si el rezago es mayor, alerta en gravedad <strong>MEDIA</strong> o <strong>CRÍTICA</strong>).</li>
               <li><strong>Checklist Guiado de Higiene de Chrome (7 controles):</strong>
                 <ol style="margin-top:6px; padding-left:18px; font-size:13.5px;">
                   <li>Actualizar Google Chrome a la última versión.</li>
@@ -913,17 +928,18 @@
         </div>
       </section>
 
-      <!-- SLIDE 10: AJUSTES, TEMA NATIVO Y DESCARGA -->
+      <!-- SLIDE 10: AJUSTES, PROTECCIÓN ACTIVA, CONTROL DE VERSIÓN Y DESCARGA -->
       <section class="slide" id="s10" data-slide="10">
-        <p class="kicker">10 · Personalización, Control de Alertas y Descarga Oficial</p>
-        <h2>Ajustes Limpios, Tema Nativo de Chrome y Cero Exclusiones</h2>
+        <p class="kicker">10 · Personalización, Protección Activa, Control de Versión y Perfiles</p>
+        <h2>Ajustes Limpios, Escudos Configurables, Control de Versión y Cero Exclusiones</h2>
         <div class="split">
           <div>
-            <p>La pestaña <strong>Ajustes</strong> centraliza el control del motor MITRE, la apariencia y las notificaciones, manteniendo intacta la política <strong>100 % Zero-Trust sin exclusiones</strong>:</p>
+            <p>La pestaña <strong>Ajustes</strong> centraliza el motor MITRE, el control de versión, la apariencia y los 5 controles de protección activa y notificaciones, manteniendo intacta la política <strong>100 % Zero-Trust sin exclusiones</strong>:</p>
             <ul class="clean">
-              <li><strong>Motor MITRE ATT&amp;CK (TTPs):</strong> muestra la versión activa (<code>ATT&amp;CK v20.0</code>), cantidad de reglas (<code>16 TTPs</code>), origen (<code>Feed remoto GitHub</code>), última revisión y botón <strong>Actualizar TTPs</strong> bajo demanda.</li>
-              <li><strong>Apariencia sincronizada con Chrome:</strong> modo <code>Automático</code> (cambia en tiempo real si cambias el tema de Chrome), <code>Claro (#ffffff)</code> u <code>Oscuro (#202124)</code> + 5 colores de acento.</li>
-              <li><strong>Control granular de Notificaciones y Popups:</strong> enciende o apaga individualmente las notificaciones de Chrome, el popup flotante en bandeja y la franja dentro del correo sin desactivar jamás el análisis Zero-Trust.</li>
+              <li><strong>Motor MITRE ATT&amp;CK (TTPs):</strong> muestra la versión activa (<code>ATT&amp;CK v20.0</code>), reglas (<code>16 TTPs</code>), origen (<code>Feed remoto GitHub</code>), última revisión y botón <strong>Actualizar TTPs</strong> bajo demanda.</li>
+              <li><strong>Control de Versión Automático:</strong> compara tu versión instalada contra la última versión pública (sin telemetría). Cuando existe una versión superior muestra <strong><code>⬆ Nueva vX.Y.Z</code></strong> arriba en el panel y permite pulsar <strong>Verificar</strong> o descargar el ZIP oficial desde <strong>Ajustes → Control de Versión</strong>.</li>
+              <li><strong>Protección Activa y Notificaciones (5 interruptores):</strong> enciende o apaga en tiempo real el <strong>Escudo Activo de Clics</strong>, el <strong>Escudo Anti-ClickFix (Portapapeles)</strong>, las notificaciones de Chrome, el popup flotante en bandeja y la franja dentro del correo sin desactivar jamás el análisis Zero-Trust.</li>
+              <li><strong>Tema Nativo + Múltiples Perfiles (Personal y Corporativo):</strong> sincroniza al instante el tema de Chrome (<code>Claro</code> / <code>Oscuro</code> + 5 acentos). Si manejas correo personal y laboral, usa <strong>perfiles separados de Chrome</strong> para aislar OAuth, <code>Log SOC</code>, MFA y la detección de <em>Lookalikes</em> contra tu dominio corporativo.</li>
             </ul>
             <div class="callout callout--green" style="margin-top:18px;">
               <strong>¿Listo para proteger tu bandeja de entrada?</strong><br />
@@ -939,7 +955,7 @@
           </div>
           <figure class="shot-frame">
             <img src="./docs/screenshots/06-ajustes-mitre-tema.png" alt="Captura real de la pestaña Ajustes con Motor MITRE ATT&CK v20 conectado al feed remoto, Apariencia Tema Chrome y controles de Notificaciones y Popups." />
-            <figcaption>Captura real: Pestaña Ajustes con estado en vivo del feed MITRE ATT&amp;CK v20, tema sincronizado con Chrome y control de notificaciones.</figcaption>
+            <figcaption>Captura real: Pestaña Ajustes con estado en vivo del feed MITRE ATT&amp;CK v20, tema sincronizado con Chrome y control de notificaciones y protección activa.</figcaption>
           </figure>
         </div>
       </section>

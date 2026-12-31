@@ -34,32 +34,32 @@ Ejemplos de preguntas que puedes hacerle al cuaderno:
 
 | Etapa | Estado | Qué habilita |
 | :--- | :--- | :--- |
-| **Pasos 1 y 2** | **Obligatorio** | Descarga e instalación en Chrome: análisis local de enlaces, homógrafos, redirecciones, texto sospechoso y correos de solo imágenes en Gmail y Outlook Web. |
+| **Pasos 1 y 2** | **Obligatorio** | Descarga e instalación en Chrome: semáforo local en bandeja, **Escudo Activo de Clics**, **Escudo Visual Anti-Quishing** (`BarcodeDetector` + `jsQR.js` ya integrados), **Escudo Anti-ClickFix**, *Lookalikes*, formularios HTML embebidos y **16 TTPs MITRE ATT&CK** en Gmail y Outlook Web. |
 | **Paso 3** | Opcional | Verificación técnica **SPF / DKIM / DMARC** en Gmail mediante tu propio proyecto gratuito en Google Cloud. |
-| **Paso 4** | Opcional | Lectura local de **códigos QR** (*Quishing*) mediante `jsQR.js`. |
+| **Paso 4** | Recomendado (2 min) | Configuración inicial de **Postura Zero-Trust y MFA**, **Escáner de Descargas** (VirusTotal / McAfee) y **Higiene de Chrome (7/7)**. |
 
 ---
 
 ## Paso 1: Descargar la extensión en tu computadora
 
-### 1.1 Descargar el archivo desde GitHub
-1. Entra al repositorio en tu navegador:  
-   https://github.com/acharteb/PhishEWarning
-2. Haz clic en el botón verde **`<> Code`** (arriba a la derecha de la lista de archivos).
-3. En el menú desplegable, haz clic en **`Download ZIP`**.
-4. Tu navegador descargará el archivo **`PhishEWarning-main.zip`** en tu carpeta **Descargas**.
+### 1.1 Descargar el paquete oficial (.zip)
+1. Haz clic en el enlace de descarga oficial directa (siempre incluye la última versión pública con `lib/jsQR.js` y el catálogo MITRE ATT&CK listos):  
+   https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip
+2. *(Alternativa web)* También puedes descargar el ZIP y consultar los manuales interactivos desde la página oficial de distribución:  
+   https://acharteb.github.io/PhishEWarning-Public/instalacion.html
+3. Tu navegador guardará el archivo **`PhishEWarning-latest.zip`** en tu carpeta **Descargas**.
 
 ### 1.2 Descomprimir y guardar en una ubicación fija
 - **En Windows:**
   1. Abre tu carpeta **Descargas**.
-  2. Haz **clic derecho** sobre `PhishEWarning-main.zip`.
+  2. Haz **clic derecho** sobre `PhishEWarning-latest.zip`.
   3. Elige **Extraer todo...** y pulsa **Extraer**.
-  4. Se creará la carpeta `PhishEWarning-main`.
+  4. Se creará la carpeta **`PhishEWarning`** (o `PhishEWarning-v3.8.0`).
 - **En Mac:**
   1. Abre **Finder** y entra a **Descargas**.
-  2. Haz **doble clic** sobre `PhishEWarning-main.zip` para crear la carpeta `PhishEWarning-main`.
+  2. Haz **doble clic** sobre `PhishEWarning-latest.zip` para descomprimir la carpeta.
 
-> **Importante:** Mueve la carpeta descomprimida a un lugar fijo donde no la borres (por ejemplo, dentro de **Documentos**). Chrome lee esos archivos cada vez que se abre; si mueves o eliminas la carpeta después, la extensión dejará de funcionar.
+> **Importante:** Mueve la carpeta descomprimida a un lugar fijo donde no la borres (por ejemplo, dentro de **Documentos\PhishEWarning**). Chrome lee esos archivos cada vez que se abre; si mueves o eliminas la carpeta después, la extensión dejará de funcionar.
 
 ---
 
@@ -194,43 +194,49 @@ Si es la primera vez que entras, pulsa **Comenzar** (*Get started*). Si ya estab
 
 ---
 
-## Paso 4 (Opcional): Activar lectura local de códigos QR (Quishing)
+## Paso 4 (Recomendado · 2 min): Configuración inicial de Postura Zero-Trust y MFA
 
-Muchos correos fraudulentos incluyen códigos QR en lugar de enlaces visibles. Para que PhishEWarning los lea localmente en tu computadora:
+> **Nota sobre códigos QR (*Quishing*) y Escudos Activos:** Ya **no necesitas descargar `jsQR.js` manualmente**. La librería local `lib/jsQR.js`, el `BarcodeDetector` nativo de Chrome, el **Escudo Activo de Clics**, el **Escudo Visual Anti-Quishing**, el detector de **Lookalikes** y el **Escudo Anti-ClickFix de portapapeles** ya vienen integrados y activos desde el primer segundo.
 
-1. Abre este enlace en Google Chrome:  
-   https://raw.githubusercontent.com/cozmo/jsQR/master/dist/jsQR.js
-2. Verás una página llena de código. Presiona **`Ctrl + S`** (Windows) o **`Cmd + S`** (Mac).
-3. En la ventana de guardado, entra a **`PhishEWarning-main`** y luego a la subcarpeta **`lib`**.
-4. Asegúrate de que el nombre del archivo sea exactamente **`jsQR.js`** (evita `jsQR.js.txt`) y haz clic en **Guardar** (acepta reemplazar si ya existía).
-5. Vuelve a `chrome://extensions` y pulsa **recargar** `↻` en **PhishEWarning - Detector Local**.
+Para aprovechar al máximo la auditoría local de vulnerabilidades (sin añadir permisos invasivos), dedica 2 minutos en el Panel Lateral (pestaña **`Reporte`**):
+
+1. **Calibra tu MFA (2FA / Passkeys FIDO2):**
+   - En la tarjeta **`Postura Zero-Trust y MFA`**, haz clic en **`Revisar 2FA Google ↗`** o **`Revisar 2FA Microsoft ↗`** para verificar tu autenticación en dos pasos.
+   - Selecciona tu nivel actual (`Sin MFA`, `Solo SMS`, `App Autenticadora` o **`Passkey / FIDO2`**). PhishEWarning detecta automáticamente si tu equipo soporta biometría/Passkeys (Windows Hello o Touch ID).
+2. **Verifica tu Escáner de Descargas y extensiones de riesgo (opcional):**
+   - En la tarjeta **`Escáner de descargas`**, pulsa **`Verificar`** (solicita el permiso opcional `management` solo si tú lo autorizas).
+   - PhishEWarning comprobará automáticamente si cuentas con **VirusTotal VT4Browsers + Google TI** o **McAfee WebAdvisor** y, con ese mismo permiso, auditará si alguna otra extensión instalada tiene permisos críticos (`debugger`, `proxy`, `cookies + <all_urls>`) o fue instalada fuera de la tienda (*sideload*).
+3. **Completa la Higiene de Chrome (`7/7`):**
+   - Sigue los 7 accesos directos de la tarjeta **`Higiene de Chrome`**. Cuando tus tarjetas quedan al **100 % en Verde**, se **ocultan automáticamente** para mantener tu pantalla limpia.
 
 ---
 
 ## Paso 5: Cómo usar PhishEWarning y comprobar que funciona
 
 1. Abre **Gmail** (`https://mail.google.com`) o **Outlook Web** (`https://outlook.office.com`) y recarga la página con **`F5`**.
-2. **Etiquetas de semáforo interactivas en la bandeja de entrada** *(puedes hacer clic directamente sobre cualquier badge para abrir su reporte en el Side Panel)*:
+2. **Semáforo limpio en la bandeja de entrada** *(un punto de color discreto junto a cada correo sin recargar con números; pasa el ratón o haz clic para abrir su reporte)*:
 
-   | Indicador | Puntaje | Significado |
+   | Indicador | Puntaje interno | Significado |
    | :--- | :--- | :--- |
-   | 🟢 **Verde** | `0 – 24` | Sin señales críticas de phishing. |
-   | 🟠 **Naranja** | `25 – 59` | Correo sospechoso. Muestra banner preventivo al abrir el correo. |
-   | 🔴 **Rojo** | `60 – 100` | Alto riesgo de phishing. Activa el popup `"Tienes X/Y en Warning"`, notificación de Chrome y banner rojo. |
+   | 🟢 **Verde** | `0 – 24` | Sin señales críticas de phishing. Los QR legítimos en firmas quedan visibles (`QR Verificado`). |
+   | 🟠 **Naranja** | `25 – 59` | Correo sospechoso. Muestra franja discreta de una línea al abrir el correo y se registra en `Log SOC`. |
+   | 🔴 **Rojo** | `60 – 100` | Alto riesgo de phishing. Activa el popup `"Tienes X/Y en Warning"`, notificación de Chrome, franja roja y Escudos Activos. |
 
-3. **Popup discreto solo cuando hay correos en Rojo (`Tienes X/Y en Warning`):** Sin tapar el buscador de Gmail, aparece en la esquina inferior derecha únicamente si existe al menos un correo en **Rojo** en tu bandeja (`rojos/total bandeja`), mostrando el escudo rojo y **`By Alfredo Charte`**. Al eliminar o retirar el correo rojo, **el popup desaparece automáticamente**.
-4. **Panel lateral detallado (Side Panel):** Pulsa **Ver reporte técnico** (en el banner o en el popup) o el **ícono de escudo rojo** en la barra de Chrome para ver:
-   - La cabecera superior **`PhishEWarning · By Alfredo Charte`**.
-   - El puntaje desglosado (**Cabeceras**, **URLs / QR** y **Contenido**).
-   - El estado de **SPF / DKIM / DMARC** (si activaste el Paso 3).
-   - Los enlaces del correo **desactivados** (`hxxps://...`) junto al botón manual **`VirusTotal ↗`** (consulta únicamente el dominio o la IP bajo demanda, complementando a **VT4Browsers + Google TI** sin romper la privacidad local).
-   - La pestaña **`Log SOC`**: registro forense automático 100 % local (solo incidentes **Naranja** y **Rojo**, retención máxima de **30 días**, mapeo **MITRE ATT&CK**) con exportación directa en **Wazuh `.ndjson`**, **DFIR `.json`** y **SOC `.csv`**.
+3. **Panel Lateral inteligente (Auto-apertura y Auto-minimizado):**
+   - Al abrir cualquier correo en Gmail u Outlook Web, el Panel Lateral se **abre automáticamente en la pestaña `Reporte`** mostrando el veredicto, desglose por 4 módulos (**Cabeceras**, **URLs / QR**, **Contenido**, **MITRE**), enlaces neutralizados (`hxxps://...`) y botón manual **`VirusTotal ↗`**.
+   - Si cierras el Panel Lateral (`×`) para leer a pantalla completa o cambias a otra página web distinta del correo, se **oculta automáticamente** y vuelve a aparecer al abrir el siguiente correo.
+4. **Escudos Activos en tiempo real (0 configuración extra):**
+   - **Escudo Activo de Clics:** Si haces clic por error en un enlace peligroso, frena la navegación y te muestra el destino real neutralizado (`hxxps://...`) antes de abrirlo.
+   - **Escudo Visual Anti-Quishing:** Si un correo trae un código QR malicioso o sospechoso, lo desenfoca y cubre físicamente en pantalla para que no lo escanees con el móvil por accidente.
+   - **Escudo Anti-ClickFix (Portapapeles):** Si copias un comando malicioso (`PowerShell`, `mshta`, `curl | bash`, `certutil`) desde un correo, te avisa y permite **vaciar el portapapeles en 1 clic**.
+5. **Popup discreto solo cuando hay correos en Rojo (`Tienes X/Y en Warning`):** Aparece en la esquina inferior derecha únicamente si existe al menos un correo en **Rojo** visible en tu bandeja (`rojos/total bandeja`), mostrando el escudo oficial y **`By Alfredo Charte`**. Al eliminar o retirar el correo rojo, **desaparece automáticamente** (y puedes pausarlo en **`Ajustes → Protección Activa y Notificaciones`**).
+6. **Pestaña `Log SOC`:** Registro forense automático 100 % local (solo incidentes **Naranja** y **Rojo**, retención máxima de **30 días**, gráfica de 3 categorías y mapeo **MITRE ATT&CK**) con exportación directa en **Wazuh `.ndjson`**, **DFIR `.json`** y **SOC `.csv`**.
 
-> 📘 Para una explicación completa de todas las alertas, la configuración recomendada con **VT4Browsers + Google TI**, el **Laboratorio Forense** y el **Log Forense / SOC**, consulta **[MANUAL_DE_USO.md](./MANUAL_DE_USO.md)** (y la guía para analistas SOC en **[integrations/wazuh/README_WAZUH.md](./integrations/wazuh/README_WAZUH.md)**).
+> 📘 Para una explicación completa de todas las alertas, los Escudos Activos, la auditoría de **Postura Zero-Trust y MFA**, la configuración recomendada con **VT4Browsers + Google TI**, el **Laboratorio Forense** y el **Log Forense / SOC**, consulta **[MANUAL_DE_USO.md](./MANUAL_DE_USO.md)** (y la guía para analistas SOC en **[integrations/wazuh/README_WAZUH.md](./integrations/wazuh/README_WAZUH.md)**).
 
 ### Prueba rápida en 10 segundos (sin esperar un correo falso)
 1. Abre el panel lateral haciendo clic en el ícono de escudo rojo de **PhishEWarning**.
-2. Haz clic en la pestaña **Lab Forense**.
+2. Haz clic en la pestaña **Lab**.
 3. En el cuadro **Inspector Local de URLs**, pega esta dirección de prueba (no es un sitio real):
    ```text
    https://google.com/url?q=https://xn--bnco-2oa.xyz/login
@@ -242,7 +248,7 @@ Muchos correos fraudulentos incluyen códigos QR en lugar de enlaces visibles. P
 ## Preguntas Frecuentes y Solución de Problemas
 
 **1. Chrome dice *"Falta el archivo de manifiesto o no se puede leer"* al cargar la carpeta.**  
-Seleccionaste la carpeta exterior equivocada. Abre `PhishEWarning-main` hasta encontrar la carpeta que contiene directamente el archivo `manifest.json` y selecciona esa carpeta exacta.
+Seleccionaste la carpeta exterior equivocada. Abre la carpeta descomprimida hasta encontrar la subcarpeta que contiene directamente el archivo `manifest.json` y selecciona esa carpeta exacta.
 
 **2. Después de editar `manifest.json`, la extensión marca error al recargar.**  
 Revisa tres causas frecuentes:
@@ -266,16 +272,19 @@ Si la pestaña ya estaba abierta antes de instalar o recargar la extensión, pre
 Es normal si te encuentras en otra pestaña distinta a Gmail/Outlook Web o en la bandeja sin abrir ningún mensaje. Abre un correo en Gmail o Outlook Web para ver el análisis.
 
 **7. ¿Por qué dejó de leer SPF/DKIM/DMARC después de una semana?**  
-Cuando un proyecto OAuth se mantiene en modo **Externo / Prueba**, Google suele caducar el token de actualización aproximadamente cada **7 días**. Solo vuelve a pulsar **Conectar Gmail API** para renovar el acceso.
+Cuando un proyecto OAuth se mantiene en modo **Externo / Prueba**, Google suele caducar el token de actualización aproximadamente cada **7 días**. Solo vuelve a pulsar **Conectar Gmail** para renovar el acceso.
 
-**8. El lector de códigos QR no funciona.**  
-Confirma que guardaste `jsQR.js` dentro de `PhishEWarning-main/lib/jsQR.js` (no como `jsQR.js.txt` ni en la raíz) y pulsa **recargar** `↻` en `chrome://extensions`.
+**8. ¿Debo descargar algo extra para el lector de códigos QR o los Escudos Activos?**  
+No. Desde la `v3.6.0+` la librería local `lib/jsQR.js` viene empaquetada dentro del ZIP oficial junto al `BarcodeDetector` nativo de Chrome. Si alguna imagen externa bloquea lectura por CORS en un correo sospechoso, el **Escudo Visual Anti-Quishing** cubre igualmente la imagen en pantalla como medida preventiva.
 
-**9. ¿Cómo actualizo la extensión sin perder mi configuración?**  
-Descarga el nuevo ZIP desde GitHub, actualiza los archivos en tu carpeta fija conservando tu línea `"client_id"` en `manifest.json` (si usas el Paso 3) y el archivo `lib/jsQR.js` (si usas el Paso 4), y pulsa **recargar** `↻` en `chrome://extensions`.
+**9. ¿Cómo sé si hay una versión nueva y cómo actualizo sin perder mi configuración?**  
+PhishEWarning compara automáticamente tu versión instalada contra la última versión pública (100 % *pull-only*, sin enviar datos). Cuando sale una actualización, aparece el botón **`⬆ Nueva vX.Y.Z`** en la barra superior del Panel Lateral (también puedes pulsar **`Verificar`** en **`Ajustes → Control de Versión`**). Solo descarga el nuevo `PhishEWarning-latest.zip`, reemplaza los archivos en tu carpeta fija conservando tu línea `"client_id"` en `manifest.json` (si usas el Paso 3), y pulsa **recargar** `↻` en `chrome://extensions`. Tu `Log SOC`, nivel MFA y ajustes se conservan automáticamente.
 
 **10. ¿PhishEWarning lee o envía mis correos y contraseñas a servidores externos?**  
-No. El análisis de enlaces, texto, imágenes y códigos QR se ejecuta localmente en Chrome. La conexión opcional del Paso 3 se comunica directamente con la API oficial de Gmail de Google en modo solo lectura (`gmail.readonly`) para consultar únicamente las cabeceras técnicas de autenticación (`Authentication-Results`, `From`, `Reply-To` y `Return-Path`).
+No. El análisis de enlaces, *Lookalikes*, formularios HTML embebidos, texto, imágenes, códigos QR y portapapeles se ejecuta 100 % localmente en Chrome. La conexión opcional del Paso 3 se comunica directamente con la API oficial de Gmail de Google en modo solo lectura (`gmail.readonly`) para consultar únicamente las cabeceras técnicas de autenticación (`Authentication-Results`, `From`, `Reply-To` y `Return-Path`).
+
+**11. ¿Cómo uso PhishEWarning si tengo correo personal y correo corporativo en la misma computadora?**  
+Crea **perfiles separados de Google Chrome** (clic en tu foto/avatar arriba a la derecha de Chrome → **`Añadir`**) e instala PhishEWarning en cada perfil. De esa forma cada perfil mantiene completamente aislados su propio `Log SOC`, su propia conexión OAuth de Gmail API, su evaluación de postura MFA y la detección automática de dominios *Lookalike* contra tu dominio corporativo (`CORPORATE_LOOKALIKE_DOMAIN`).
 
 ---
 

@@ -643,13 +643,13 @@
       <section class="section" id="actualizar">
         <p class="section__kicker">Paso 6</p>
         <h2>Cómo Actualizar PhishEWarning a una Nueva Versión</h2>
-        <p>Las reglas de detección MITRE ATT&amp;CK se actualizan <strong>automáticamente cada 12 horas</strong> sin que hagas nada. Cuando se publique una nueva versión de la extensión (por ejemplo, de <code>v3.5.1</code> a <code>v3.8.0</code>):</p>
+        <p>Las reglas de detección MITRE ATT&amp;CK se actualizan <strong>automáticamente cada 12 horas</strong> sin que hagas nada. Además, PhishEWarning compara automáticamente tu versión instalada contra la última versión pública (sin enviar datos) y muestra el botón <strong><code>⬆ Nueva vX.Y.Z</code></strong> en la barra superior del Panel Lateral (y en <strong>Ajustes → Control de Versión → Verificar</strong>) cada vez que hay una actualización lista:</p>
         <div class="step-list">
           <div class="step">
             <div class="step__num">1</div>
             <div class="step__body">
               <h3>Descarga el último ZIP oficial</h3>
-              <p>Descarga nuevamente <a href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">PhishEWarning-latest.zip</a>.</p>
+              <p>Haz clic en el botón <strong><code>⬆ Nueva vX.Y.Z</code></strong> dentro de la extensión o descarga directamente <a href="https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip">PhishEWarning-latest.zip</a>.</p>
             </div>
           </div>
           <div class="step">
@@ -663,7 +663,7 @@
             <div class="step__num">3</div>
             <div class="step__body">
               <h3>Recarga la extensión y tu pestaña de correo</h3>
-              <p>En <code>chrome://extensions</code> pulsa <strong>↻ Recargar</strong> en la tarjeta de PhishEWarning y recarga Gmail/Outlook con <code>F5</code>. Tu Log SOC y preferencias se conservan automáticamente.</p>
+              <p>En <code>chrome://extensions</code> pulsa <strong>↻ Recargar</strong> en la tarjeta de PhishEWarning y recarga Gmail/Outlook con <code>F5</code>. Tu Log SOC, nivel MFA y preferencias se conservan automáticamente.</p>
             </div>
           </div>
         </div>
@@ -687,7 +687,7 @@
             </tr>
             <tr>
               <td><code>storage</code></td>
-              <td>Guardar localmente el Log SOC (máx. 30 días), caché de reglas MITRE, checklist de Higiene Chrome y preferencias de tema/alertas.</td>
+              <td>Guardar localmente el Log SOC (máx. 30 días), caché de reglas MITRE, postura MFA, checklist de Higiene Chrome y preferencias de tema/escudos.</td>
             </tr>
             <tr>
               <td><code>identity</code></td>
@@ -695,11 +695,11 @@
             </tr>
             <tr>
               <td><code>notifications</code></td>
-              <td>Mostrar alertas nativas de Chrome ante correos críticos (se puede apagar desde <strong>Ajustes</strong>).</td>
+              <td>Mostrar alertas nativas de Chrome ante correos críticos o Chrome desactualizado (se puede apagar desde <strong>Ajustes</strong>).</td>
             </tr>
             <tr>
               <td><code>management</code> <em>(opcional)</em></td>
-              <td>Solo se solicita si pulsas <em>Verificar</em> en el auditor de Escáner de Descargas para comprobar si tienes VT4Browsers o McAfee WebAdvisor activos.</td>
+              <td>Solo se solicita si pulsas <em>Verificar</em> en el auditor de Escáner de Descargas o en <strong>Postura Zero-Trust y MFA</strong> para comprobar si tienes VT4Browsers/McAfee activos y detectar extensiones con permisos riesgosos o instaladas fuera de la tienda.</td>
             </tr>
             <tr>
               <td><code>mail.google.com</code> · <code>outlook.office.com</code> · <code>gmail.googleapis.com</code></td>
@@ -749,8 +749,16 @@
           <p>Al descomprimir un ZIP, a veces se crea una carpeta dentro de otra carpeta (por ejemplo <code>PhishEWarning-v3.8.0/PhishEWarning-v3.8.0/</code>). Abre la subcarpeta interior hasta ver <code>manifest.json</code> y selecciona esa subcarpeta.</p>
         </details>
         <details>
+          <summary>¿Necesito descargar jsQR.js o activar algo para el Escudo de Clics, QR y Anti-ClickFix?</summary>
+          <p>No. La librería <code>lib/jsQR.js</code>, el <code>BarcodeDetector</code>, el <strong>Escudo Activo de Clics</strong>, el <strong>Escudo Visual Anti-Quishing</strong>, el detector de <strong>Lookalikes</strong> y el <strong>Escudo Anti-ClickFix de portapapeles</strong> ya vienen integrados y activos desde el primer segundo. Puedes activar o pausar los escudos interactivos en <strong>Ajustes → Protección Activa y Notificaciones</strong>.</p>
+        </details>
+        <details>
           <summary>¿Necesito conectar Gmail API para que funcione la extensión?</summary>
-          <p>No. Desde el primer segundo PhishEWarning evalúa localmente enlaces, Punycode, Open Redirects, códigos QR, archivos adjuntos, urgencia y las 16 técnicas MITRE ATT&amp;CK tanto en Gmail como en Outlook Web. Gmail API solo agrega las cabeceras criptográficas SPF/DKIM/DMARC.</p>
+          <p>No. Desde el primer segundo PhishEWarning evalúa localmente enlaces, Punycode, Lookalikes, formularios HTML embebidos, Open Redirects, códigos QR, archivos adjuntos, urgencia y las 16 técnicas MITRE ATT&amp;CK tanto en Gmail como en Outlook Web. Gmail API solo agrega las cabeceras criptográficas SPF/DKIM/DMARC.</p>
+        </details>
+        <details>
+          <summary>¿Cómo funciona si uso correo personal y correo corporativo en el mismo equipo?</summary>
+          <p>La práctica recomendada es crear <strong>perfiles separados en Chrome</strong> (clic en tu avatar arriba a la derecha → <strong>Añadir</strong>) e instalar PhishEWarning en cada perfil. Así mantienes completamente aislados tu <code>Log SOC</code>, tu conexión OAuth de Gmail API, tu postura MFA y la detección automática de dominios <em>Lookalike</em> contra tu dominio corporativo.</p>
         </details>
         <details>
           <summary>¿Funciona en Microsoft Edge, Brave u Opera?</summary>
@@ -758,7 +766,7 @@
         </details>
         <details>
           <summary>¿Puedo desactivar las notificaciones emergentes si me distraen?</summary>
-          <p>Sí. Abre el Panel Lateral → pestaña <strong>Ajustes</strong> → <strong>Notificaciones y Popups</strong> y apaga de forma independiente las notificaciones del navegador, el popup flotante o la franja de lectura. La validación Zero-Trust y el semáforo siempre siguen activos.</p>
+          <p>Sí. Abre el Panel Lateral → pestaña <strong>Ajustes</strong> → <strong>Protección Activa y Notificaciones</strong> y apaga de forma independiente las notificaciones del navegador, el popup flotante o la franja de lectura. La validación Zero-Trust y el semáforo siempre siguen activos.</p>
         </details>
       </section>
 

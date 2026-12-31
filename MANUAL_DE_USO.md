@@ -108,25 +108,29 @@ $$\text{Puntaje Total} = \min\big(100,\ \text{Cabeceras} + \text{URLs / QR} + \t
 | Error SPF / `Return-Path` distinto | `SPF_PERMERROR` / `RETURN_PATH_MISMATCH` | **+15** *(+5 si DKIM+DMARC pasan)* | Ruta técnica de rebote distinta al dominio remitente (ponderada bajo si hay autenticación válida). |
 | Sin firma **DKIM** | `DKIM_NONE` | **+10** | El mensaje llegó sin firma digital DKIM. |
 
-#### B. Módulo de URLs, Enlaces y Códigos QR (`analyzers/urlAnalyzer.js`)
+#### B. Módulo de URLs, Lookalike Domains y Códigos QR (`analyzers/urlAnalyzer.js` + `analyzers/lookalikeAnalyzer.js`)
 | Indicador detectado | Código interno | Puntos | Criterio técnico |
 | :--- | :--- | :---: | :--- |
 | Protocolo peligroso | `DANGEROUS_PROTOCOL` | **+70** | Enlaces `javascript:` o `data:` capaces de ejecutar código o entregar cargas maliciosas. |
 | Alfabetos mixtos (homógrafos) | `MIXED_SCRIPTS` | **+50** | Mezcla letras cirílicas o griegas con latinas para imitar marcas legítimas. |
+| **Dominio espejo corporativo (Lookalike BEC)** | `CORPORATE_LOOKALIKE_DOMAIN` | **+48** | Remitente, enlace o QR que imita el **propio dominio corporativo** de tu buzón (ej. `rniempresa.com`, `miempresa-pagos.com`, MITRE `T1583.001`). |
 | Engaño visual texto vs `href` | `HREF_MISMATCH` | **+45** | El texto visible muestra un dominio legítimo pero el destino real es otro. |
 | Dominio **Punycode** (`xn--`) | `PUNYCODE_HOMOGRAPH` | **+40** | Dominio internacionalizado codificado frecuentemente abusado para suplantación. |
+| **Suplantación de marca / Typosquatting ASCII** | `BRAND_LOOKALIKE_DOMAIN` | **+38** | Imitación visual ASCII (`rn→m`, `0→o`, `1→l`) o *combosquatting* contra +30 marcas críticas y bancos (ej. `rnicrosoft.com`, `paypa1.com`, `banesc0-seguridad.com`, MITRE `T1583.001`). |
 | IP directa / `@` en URL | `RAW_IP_URL` / `USERINFO_SPOOFING` | **+35** | Uso de dirección IP numérica o credenciales falsas antes de `@` en la URL. |
 | **Open Redirect** (v2.0) | `OPEN_REDIRECT` | **+15 a +100** | Extrae recursivamente el destino en `?url=`, `?q=`, `?redirect=`, `?dest=`, `?to=` y suma bono de evasión (+15) al riesgo del destino real. |
 | Exceso de subdominios (≥ 4 niveles) | `EXCESSIVE_SUBDOMAINS` | **+20** | Estructura tipo `banco.seguridad.acceso.dominio-falso.com`. |
 | TLD de alto riesgo / Acortador / Puerto raro | `SUSPICIOUS_TLD` / `URL_SHORTENER` / `NON_STANDARD_PORT` | **+15** | Extensiones abusadas (`.zip`, `.mov`, `.xyz`, `.top`, `.click`, `.tk`, `.ml`, `.ga`, `.cf`, `.gq`), acortadores o puertos no estándar. |
 | Enlace `http://` sin cifrar / Rastreador opaco | `INSECURE_HTTP` / `OPAQUE_TRACKER_LINK` | **+10** | Aviso de severidad baja para enlaces sin HTTPS o rastreadores externos ofuscados. |
 
-#### C. Módulo de Contenido, Adjuntos y Evasión (`analyzers/contentAnalyzer.js`)
+#### C. Módulo de Contenido, Adjuntos, Formularios HTML y Evasión (`analyzers/contentAnalyzer.js`)
 | Indicador detectado | Código interno | Puntos | Criterio técnico |
 | :--- | :--- | :---: | :--- |
+| **Formulario de contraseñas embebido** | `EMBEDDED_CREDENTIAL_FORM` | **+60** *(+40 local)* | Etiqueta `<form>` con `<input type="password">` dentro del correo apuntando a un servidor externo para capturar claves directo en la bandeja (MITRE `T1598`). |
+| **Formulario HTML oculto / POST externo (CSRF)** | `EMBEDDED_HTML_FORM_CSRF` | **+35** | Formulario HTML con envío `POST` o campos `<input type="hidden">` hacia un dominio distinto al remitente (MITRE `T1566.002`). |
 | Adjunto peligroso / `.zip` con clave / *HTML Smuggling* | `DANGEROUS_ATTACHMENT` / `PASSWORD_PROTECTED_ARCHIVE` / `HTML_SMUGGLING` | **+35** | Adjuntos `.exe`, `.iso`, `.lnk`, `.docm`, `.js`, `.ps1`, `.html`, `.svg` o archivos comprimidos acompañados de contraseña en el texto. |
 | **Image-based Phishing** (v2.0) | `IMAGE_BASED_PHISHING` | **+25** | Menos de 50 caracteres de texto combinados con una imagen grande envuelta en un enlace. |
-| Ofuscación Unicode / **Quishing QR confirmado** | `UNICODE_OBFUSCATION` / `QUISHING_QR_URL` | **+20** *(0 si QR es seguro)* | Caracteres invisibles *Zero-Width* o código QR decodificado localmente (`BarcodeDetector` + `jsQR`) cuya URL incumple criterios de seguridad. Los QR de firmas corporativas con URL segura marcan **`QR Verificado` (+0 pts)** sin falsos positivos. |
+| Ofuscación Unicode / **Quishing QR confirmado** / Formulario externo | `UNICODE_OBFUSCATION` / `QUISHING_QR_URL` / `EMBEDDED_HTML_FORM` | **+20** *(0 si QR es seguro)* | Caracteres invisibles *Zero-Width*, formulario externo genérico o código QR decodificado localmente (`BarcodeDetector` + `jsQR`) cuya URL incumple criterios de seguridad. Los QR de firmas corporativas con URL segura marcan **`QR Verificado` (+0 pts)** sin falsos positivos. |
 | Urgencia / Credenciales / Texto oculto / Contradicción / QR externo o bloqueado | `URGENCY_LANGUAGE` (+10/+15), `CREDENTIAL_REQUEST` (+15), `HIDDEN_TEXT_EVASION` (+15), `ATTACHMENT_CONTRADICTION` (+15), `QUISHING_EXTERNAL_LURE` / `QUISHING_LURE` (+15) | **+10 a +15** | Indicadores de ingeniería social, texto oculto por CSS, menciones de *"adjunto"* inexistente o solicitud explícita de escanear un QR externo/no legible por CORS. |
 
 #### D. Módulo MITRE ATT&CK v20 de TTPs de Phishing — Auto-Actualizable (`analyzers/mitreTtpEngine.js`)
@@ -148,42 +152,56 @@ $$\text{Puntaje Total} = \min\big(100,\ \text{Cabeceras} + \text{URLs / QR} + \t
 ### 3.3 Ejemplos Prácticos de Clasificación
 - 🟢 **Verde (`10/100` — Seguro):** Boletín legítimo con `SPF/DKIM/DMARC PASS` (+0) y un enlace antiguo `http://` (+10) → **10 puntos (Verde)**.
 - 🟠 **Naranja (`35/100` — Sospechoso):** Mensaje con lenguaje urgente (+15) y cabecera `Reply-To` en un dominio externo (+20) → **35 puntos (Naranja)** → Franja preventiva + registro en **Log SOC**.
-- 🔴 **Rojo (`95/100` — Peligro):** `DMARC FAIL` (+35) + enlace con texto falso hacia dominio `.xyz` (+45 + +15), o ataque **ClickFix (`T1204.002`)** / **Device Code (`T1528`)** → **Rojo** → Franja roja + popup `"Tienes X/Y en Warning"` + notificación Chrome + registro en **Log SOC** + alerta Wazuh (`100902`–`100911`).
+- 🔴 **Rojo (`95/100` — Peligro):** `DMARC FAIL` (+35) + dominio Lookalike corporativo (`rniempresa.com`, +48) + enlace engañoso `.xyz` (+45 + +15), o ataque **ClickFix (`T1204.002`)** / **Device Code (`T1528`)** → **Rojo** → Franja roja + Escudo Activo de Clics + popup `"Tienes X/Y en Warning"` + notificación Chrome + registro en **Log SOC** + alerta Wazuh (`100902`–`100911`).
 
 ---
 
-## 4. El Banner de Alerta al Abrir un Correo
+## 4. Franja de Alerta y Escudos Activos al Abrir un Correo
 
-Cuando abres un correo clasificado como **Naranja (Sospechoso)** o **Rojo (Peligro)**, PhishEWarning inserta automáticamente una franja de advertencia con el **escudo rojo** en la parte superior del mensaje, justo encima del contenido:
+Cuando abres un correo clasificado como **Naranja (Sospechoso)** o **Rojo (Peligro)**, PhishEWarning inserta automáticamente una **franja compacta de una sola línea** encima del mensaje (no invasiva y configurable en **Ajustes**) indicando el veredicto, el motivo principal y el botón **`Detalles`** para ir directo al Side Panel. *(Los correos en Verde no muestran franja).*
 
-- **Título y puntaje:** Te indica si es una alerta sospechosa o de alto riesgo (por ejemplo, `ALERTA · PhishEWarning · Riesgo 88/100`).
-- **Explicación en lenguaje claro:** Resume hasta los **3 hallazgos más importantes** por los que se disparó la alerta (por ejemplo, fallo de DMARC, enlace engañoso o dominio fraudulento).
-- **Botón `Ver reporte técnico`:** Abre directamente el **Panel Lateral (Side Panel)** para revisar el análisis detallado.
-- **Botón `×`:** Permite ocultar temporalmente el banner si ya revisaste el mensaje.
+Además, a partir de **`v3.6` – `v3.8`**, PhishEWarning te protege activamente en tres momentos críticos:
 
-*(Los correos en Verde no muestran banner para mantener tu bandeja limpia y sin distracciones).*
+### 4.1 Escudo Activo de Clics (*Click-Time Link Shield*) — Cómo usarlo
+Si haces clic por reflejo sobre un enlace peligroso dentro del correo (Lookalike, *Open Redirect*, homógrafo, IP directa, `javascript:`/`data:` o enlace externo en un correo Rojo), **PhishEWarning frena la apertura antes de que Chrome cargue el sitio** y muestra una ventana local con:
+1. **Destino real final neutralizado (`hxxps://...`):** Si el atacante ocultó el destino detrás de un *Open Redirect*, aquí verás el servidor real al que te iba a enviar.
+2. **Motivos de riesgo:** Lista clara de los hallazgos detectados.
+3. **Qué botón elegir:**
+   - **`Cancelar y mantenerme seguro`** *(recomendado — botón principal o tecla `Esc`)*: cierra el aviso sin abrir nada.
+   - **`Revisar en VirusTotal ↗`**: consulta únicamente el dominio o la IP final en VirusTotal antes de decidir.
+   - **`Abrir bajo mi riesgo`**: disponible solo para enlaces `http(s)://` si verificaste que se trata de un sitio legítimo *(bloqueado permanentemente para `javascript:` / `data:`)*.
+
+*(Los enlaces limpios en correos Verdes nunca se interrumpen. Puedes activar o desactivar este escudo en **`Ajustes → Protección Activa`**).*
+
+### 4.2 Escudo Visual Anti-Quishing sobre Códigos QR — Cómo usarlo
+PhishEWarning decodifica localmente cualquier código QR presente en el correo (`BarcodeDetector + jsQR`, incluyendo imágenes adjuntas y vistas `/popout`):
+- **Si el QR es de una firma corporativa legítima** (URL HTTPS segura o tarjeta de contacto vCard): se mantiene **100 % visible** (`QR Verificado`, `+0 pts`).
+- **Si el QR es malicioso, dirige a un Lookalike, aparece en un correo de solo QR hacia dominio externo o está bloqueado por CORS en un correo sospechoso:** PhishEWarning **desenfoca y cubre físicamente la imagen en pantalla** para impedir que la cámara de tu teléfono lo escanee por error.
+  - Pulsa **`Ver reporte`** para inspeccionar el destino neutralizado en el Side Panel.
+  - Solo si estás seguro de que es legítimo, puedes pulsar **`Mostrar bajo mi riesgo`** (y volver a cubrirlo con **`Ocultar QR`**).
+
+### 4.3 Escudo Anti-ClickFix sobre Portapapeles (`MITRE T1204.002`) — Cómo usarlo
+Los ataques **ClickFix / Fake CAPTCHA** intentan engañarte para copiar un comando del correo y pegarlo en **Ejecutar (`Win + R`)** o en la **Terminal**:
+1. Si seleccionas y copias (`Ctrl + C` / `Cmd + C`) dentro del correo un texto que contiene patrones de ejecución peligrosa (`powershell -enc/-w hidden/iex`, `mshta http`, `curl | bash`, `certutil -urlcache`, `cmd /c` con descarga), PhishEWarning muestra inmediatamente una alerta roja de pantalla local.
+2. Pulsa el botón rojo **`Vaciar portapapeles ahora`** para borrar el comando de tu portapapeles en 1 clic y evitar pegarlo por accidente.
+3. Puedes gestionar este escudo en **`Ajustes → Protección Activa → Escudo Anti-ClickFix de Portapapeles`**.
 
 ---
 
 ## 5. El Panel Lateral (Side Panel): Reporte Técnico Completo
 
 ### Cómo abrir el Panel Lateral
-Puedes abrirlo en cualquier momento de **cuatro maneras**:
-- Haciendo clic en el **ícono de escudo rojo de PhishEWarning** en la barra superior derecha de Chrome (el ícono además muestra un contador con el puntaje del correo activo).
-- Haciendo clic sobre **cualquier badge de color** junto al asunto en tu lista de correos.
-- Haciendo clic en el popup **`Tienes X/Y en Warning`** (cuando existan correos en rojo en tu bandeja).
-- Haciendo clic en el botón **`Ver reporte técnico`** dentro del banner de alerta al abrir un correo.
+- **Apertura y minimizado automático (`v3.5+`):** Cuando navegas fuera de Gmail u Outlook Web, el Panel Lateral se **oculta automáticamente** para darte el 100 % de la pantalla. Al volver al correo y abrir cualquier mensaje (clic o tecla `Enter`), se **reactiva automáticamente en la pestaña `Reporte`**. Si lo cierras con `×` para leer a pantalla completa, permanece cerrado hasta que abras el siguiente correo.
+- También puedes abrirlo manualmente haciendo clic en el **ícono de escudo rojo** en la barra de Chrome, en cualquier **punto de semáforo** de la bandeja, en el popup **`Tienes X/Y en Warning`** o en **`Detalles`** dentro de la franja del correo.
 
-En la parte superior del panel verás el **escudo rojo**, el título **`PhishEWarning · By Alfredo Charte`**, la insignia **`100% Local`** y el estado de conexión de Gmail API. El panel se actualiza automáticamente cada vez que abres un correo distinto. En la pestaña **`Reporte`** verás cuatro bloques:
+En la parte superior del panel verás el **logo oficial de PhishEWarning**, **`By Alfredo Charte`**, la insignia **`100% Local`**, el aviso **`⬆ Nueva vX.Y.Z`** (cuando haya una versión superior pública) y el botón **`Gmail API`**. En la pestaña **`Reporte`** verás:
 
-### 5.1 Tarjeta de Puntaje de Riesgo (`0 – 100`)
-Muestra el puntaje total, la barra de color del semáforo, el asunto, el remitente y el **desglose por categoría**:
-- **Cabeceras:** Puntos por fallos de autenticación (`SPF`/`DKIM`/`DMARC`) o discrepancias en el remitente.
-- **URLs / QR:** Puntos por enlaces falsos, homógrafos, redirecciones ocultas o códigos QR maliciosos.
-- **Contenido:** Puntos por lenguaje de urgencia, adjuntos peligrosos, texto oculto o *Image-based Phishing*.
+### 5.1 Tarjeta de Puntaje de Riesgo (`0 – 100`) y Correlación Zero-Trust
+Muestra el puntaje total, la barra de color del semáforo, el asunto, el remitente y el **desglose de 4 módulos**: **Cabeceras**, **URLs / QR**, **Contenido** y **MITRE**.
+- **Correlación Zero-Trust en vivo (`v3.7+`):** Justo debajo de la tarjeta de puntaje aparece un aviso contextual **únicamente** cuando el correo abierto ataca directamente una vulnerabilidad local tuya (por ejemplo, phishing de credenciales/AiTM mientras tu cuenta no tiene MFA verificado, o entrega de malware mientras Chrome está desactualizado o sin escáner de descargas).
 
 ### 5.2 Autenticación de Cabeceras (`SPF`, `DKIM`, `DMARC`)
-En la esquina superior derecha del panel verás el botón **`Conectar Gmail API`** (con un punto verde cuando está conectado o gris cuando está desconectado).
+En la esquina superior derecha del panel verás el botón **`Gmail API`** (con un punto verde cuando está conectado o gris cuando está desconectado).
 - Al conectarlo en Gmail (permiso de **solo lectura de cabeceras**), PhishEWarning consulta únicamente los resultados técnicos de verificación y los muestra en tres tarjetas:
   - **`SPF`**: Confirma si el servidor que envió el correo está autorizado por el dominio del remitente.
   - **`DKIM`**: Verifica que la firma digital del correo sea auténtica y que el mensaje no haya sido alterado en el camino.
@@ -198,23 +216,26 @@ En la esquina superior derecha del panel verás el botón **`Conectar Gmail API`
 ### 5.3 Desglose Técnico de Hallazgos (Diccionario de Alertas)
 Cada hallazgo incluye su severidad (**`ALTO`**, **`MEDIO`** o **`BAJO`**), los puntos sumados y una explicación clara. Estas son las alertas más frecuentes y qué significan:
 
+- **Dominio espejo corporativo (`CORPORATE_LOOKALIKE_DOMAIN`):** El remitente, enlace o QR imita el **propio dominio corporativo** de tu buzón (ej. `rniempresa.com` vs `miempresa.com`) — señal crítica de fraude BEC.
+- **Suplantación de marca / Typosquatting (`BRAND_LOOKALIKE_DOMAIN`):** El dominio imita visualmente en ASCII a una marca o banco protegido (`rnicrosoft.com`, `paypa1.com`, `banesc0-seguridad.com`) sin pertenecer a sus dominios oficiales.
+- **Formulario de contraseñas / CSRF embebido (`EMBEDDED_CREDENTIAL_FORM` / `EMBEDDED_HTML_FORM_CSRF`):** El correo incrusta una etiqueta `<form>` con campo `<input type="password">` o envío `POST`/campos ocultos hacia un dominio externo. Nunca escribas claves ni envíes formularios dentro de un correo.
 - **Engaño visual en el enlace (`HREF_MISMATCH`):** El texto visible dice una dirección legítima (ej. `banco.com`), pero al hacer clic el enlace apunta a un sitio diferente.
 - **Caracteres homógrafos / Punycode (`xn--`):** El atacante usó letras de otros alfabetos (cirílico o griego) que lucen idénticas a letras latinas para imitar una marca conocida.
 - **Redirección oculta (`OPEN_REDIRECT`):** El enlace usa un sitio conocido (como un buscador o portal legítimo) con parámetros como `?url=` o `?q=` para redirigirte a una página maliciosa.
 - **Extensión de alto riesgo / IP directa:** El enlace apunta a una dirección IP numérica o a terminaciones frecuentemente abusadas en phishing (`.xyz`, `.top`, `.click`, `.zip`, `.tk`, etc.).
-- **Protocolo peligroso (`javascript:` / `data:`):** Enlace capaz de ejecutar código o entregar archivos falsos directamente en el navegador.
+- **Protocolo peligroso (`javascript:` / `data:`):** Enlace capaz de ejecutar código o entregar archivos falsos directamente en el navegador (bloqueado permanentemente por el Link Shield).
 - **Enlace sin cifrado HTTPS (`INSECURE_HTTP`):** Aviso de severidad baja cuando un enlace usa `http://` plano sin cifrar en lugar de `https://`.
-- **Rastreador de clics externo con destino oculto (`OPAQUE_TRACKER_LINK`):** Aviso informativo cuando un enlace pasa por un rastreador de terceros (ej. `track02...`) distinto al dominio del remitente ocultando el destino final tras una cadena codificada larga.
+- **Rastreador de clics externo con destino oculto (`OPAQUE_TRACKER_LINK`):** Aviso informativo cuando un enlace pasa por un rastreador de terceros distinto al dominio del remitente ocultando el destino final tras una cadena codificada larga.
 - **Discrepancia `From` vs `Reply-To` / Suplantación en el nombre visible:** El nombre aparente imita a una empresa o persona conocida, pero la dirección real o de respuesta pertenece a otro dominio.
 - **Image-based Phishing:** Correo con menos de 50 caracteres de texto y una imagen grande envuelta en un enlace (técnica usada para evadir filtros de texto).
-- **Quishing (QR Phishing):** Se detectó un código QR que oculta un enlace (si instalaste `lib/jsQR.js`, PhishEWarning extrae la URL del QR localmente y la analiza de inmediato).
+- **Quishing (QR Phishing):** Se detectó un código QR malicioso o señuelo externo; PhishEWarning lo decodifica localmente (`BarcodeDetector + jsQR`, incluidos de fábrica) y lo desenfoca en pantalla.
 - **Contradicción de adjuntos / HTML Smuggling:** El texto pide revisar una *"factura adjunta"*, pero no hay archivos adjuntos reales (solo un enlace), o adjunta archivos peligrosos (`.html`, `.svg`, `.iso`, `.docm`, `.exe`, o un `.zip` acompañado de contraseña en el texto).
 - **Ofuscación Unicode / Texto oculto:** Presencia de caracteres invisibles o texto oculto por formato para burlar filtros antispam.
 
 ### 5.4 Enlaces Analizados (Desactivados / *Defanged*)
-Todos los enlaces encontrados en el correo (incluyendo enlaces en imágenes y URLs extraídas de códigos QR) aparecen **neutralizados** para que sea imposible abrirlos por accidente:
+Todos los enlaces encontrados en el correo (incluyendo enlaces en imágenes, destinos de `<form>` y URLs extraídas de códigos QR) aparecen **neutralizados** para que sea imposible abrirlos por accidente:
 - `https://` se reemplaza por `hxxps://` y los puntos del dominio se muestran como `[.]` (ejemplo: `hxxps://xn--bnco-2oa[.]xyz/login`).
-- Cada enlace muestra su puntaje propio (`0–100`), su origen (**`Enlace`**, **`Imagen enlazada`** o **`Código QR`**), la cadena de redirección si existe un *Open Redirect*, el botón **`VirusTotal ↗`** (consulta manual solo por dominio o IP) y el botón **`Copiar`** para enviarlo de forma segura a tu equipo de TI o guardarlo como evidencia.
+- Cada enlace muestra su puntaje propio (`0–100`), su origen (**`Enlace`**, **`Imagen enlazada`**, **`Formulario HTML`** o **`Código QR`**), la cadena de redirección si existe un *Open Redirect*, el botón **`VirusTotal ↗`** (consulta manual solo por dominio o IP) y el botón **`Copiar`** para enviarlo de forma segura a tu equipo de TI o guardarlo como evidencia.
 
 ---
 
@@ -305,11 +326,33 @@ En la pestaña **`Reporte`** del Side Panel encontrarás la tarjeta interactiva 
 6. **Endurece descargas, ventanas emergentes y notificaciones (`2 min`):** Entra a `chrome://settings/downloads` y activa **Preguntar dónde se guardará cada archivo antes de descargarlo** para frenar descargas silenciosas y revisar nombre y extensión. Luego en **Configuración de sitios** (`chrome://settings/content`) comprueba: **Ventanas emergentes y redirecciones** (bloqueadas por defecto), **Descargas automáticas** (sin permisos innecesarios) y **Notificaciones** (bloquea o elimina cualquier dominio desconocido que pueda enviar falsos avisos de virus). *Verificación:* al descargar cualquier archivo se abre el cuadro para elegir destino y en Notificaciones solo figuran sitios legítimos.
 7. **Ejecuta la Verificación de seguridad y depura extensiones (`2 min`):** Entra a **Configuración → Privacidad y seguridad → Verificación de seguridad** (`chrome://settings/safetyCheck`) y confirma también **Advertirme si se hackeó una contraseña en una violación de la seguridad de los datos**. Después, en **Extensiones** (`chrome://extensions`), desactiva o elimina cualquier complemento que no uses o no reconozcas. *Verificación:* la Verificación de seguridad no muestra alertas pendientes y solo conservas extensiones de confianza.
 
+### 8.6 Auditoría Local Zero-Trust: Madurez MFA / Passkeys y Extensiones Riesgosas (`0 permisos nuevos`)
+Sin instalar agentes ni solicitar permisos invasivos, la tarjeta **`Postura Zero-Trust y MFA`** (en la pestaña **`Reporte`**) calcula un índice **0–100 %** de la seguridad real de tu equipo y tu cuenta, y se **oculta automáticamente al alcanzar el 100 % en Verde** (siempre accesible desde `Postura Zero-Trust ✓` en el pie del panel):
+
+1. **Cómo auditar y mejorar tu MFA (2FA / Passkeys FIDO2) paso a paso:**
+   - En la tarjeta **`Postura Zero-Trust y MFA`**, revisa la capacidad detectada automáticamente en tu equipo: PhishEWarning consulta localmente la API WebAuthn (`PublicKeyCredential`) para indicarte si tu dispositivo soporta **Passkeys / biometría FIDO2** (Windows Hello, Touch ID o llave física USB).
+   - Haz clic en el acceso directo oficial correspondiente a tu buzón:
+     - **Cuenta de Google / Gmail:** botón **`Revisar 2FA Google ↗`** (`myaccount.google.com/security`).
+     - **Cuenta Microsoft / Outlook:** botón **`Revisar 2FA Microsoft ↗`** (`account.microsoft.com/security`).
+   - En el selector **`Nivel MFA de tu cuenta`**, marca el nivel que tienes activo para calibrar tu postura real:
+     - 🔴 **`Sin MFA`** — riesgo crítico ante robo de contraseñas (`T1598`).
+     - 🟠 **`Solo SMS`** — vulnerable a *SIM Swapping* y *Adversary-in-the-Middle* (`T1557`).
+     - 🟢 **`App Autenticadora (TOTP)`** — buena protección (Google Authenticator, Microsoft Authenticator, Authy).
+     - 🛡️ **`Passkey / FIDO2 (Recomendado)`** — protección resistente a phishing AiTM porque valida criptográficamente el dominio real.
+2. **Cómo auditar extensiones de Chrome con permisos riesgosos:**
+   - Si ya aprobaste el permiso opcional `management` (el mismo que verifica el Escáner de Descargas), PhishEWarning revisa localmente el resto de tus extensiones instaladas y alerta **únicamente** si encuentra extensiones con señales de alto riesgo:
+     - Instaladas fuera de Chrome Web Store (`sideload` o modo desarrollo distinto a PhishEWarning).
+     - Con permisos invasivos capaces de robar sesiones o interceptar tráfico (`debugger`, `proxy`, o combinación `cookies` + acceso a todos los sitios `<all_urls>`).
+   - Haz clic en **`Gestionar extensiones ↗`** (`chrome://extensions`) para desactivar o eliminar cualquier complemento que no reconozcas y luego pulsa **`Re-auditar`**.
+3. **Correlación contextual en vivo dentro de cada correo:**
+   - Si abres un correo que intenta robar credenciales o sesión (`T1598`, `T1557` AiTM, `T1528`) mientras tu postura indica **MFA desactivado o solo SMS**, PhishEWarning muestra un **aviso contextual en vivo** dentro del propio Reporte recordándote el riesgo real sobre tu cuenta.
+   - Del mismo modo, si abres un correo con adjuntos maliciosos o *ClickFix* mientras tienes **Chrome desactualizado** o **sin escáner de descargas**, correlaciona la amenaza del correo con la vulnerabilidad local pendiente.
+
 ---
 
-## 9. Ajustes: Motor MITRE ATT&CK Auto-Actualizable, Apariencia, Popups y Zero-Trust (BEC)
+## 9. Ajustes: Motor MITRE ATT&CK, Apariencia, Protección Activa y Control de Versión
 
-Para integrarse de forma natural y mantener máxima protección frente a nuevas técnicas de phishing, **PhishEWarning v3.2** adopta automáticamente el **mismo fondo y tema configurado en tu Google Chrome** (Oscuro `#202124` o Claro `#ffffff`) en tiempo real en todas sus vistas (`Reporte`, `Lab`, `Log SOC` y `Ajustes`) — incluidos los **badges de la bandeja** y el **popup flotante** — con **pestañas fijas (*sticky*)**, **notificaciones toast flotantes**, **buscador instantáneo en `Log SOC`** (por remitente, asunto o técnica MITRE) y **navegación por teclado (`←`/`→`)**:
+Para integrarse de forma natural y mantener máxima protección frente a nuevas técnicas de phishing, **PhishEWarning v3.8.0** adopta automáticamente el **mismo fondo y tema configurado en tu Google Chrome** (Oscuro `#202124` o Claro `#ffffff`) en tiempo real en todas sus vistas (`Reporte`, `Lab`, `Log SOC` y `Ajustes`) — incluidos los **badges de la bandeja**, los **escudos activos** y el **popup flotante** — con **pestañas fijas (*sticky*)**, **notificaciones toast flotantes**, **buscador instantáneo en `Log SOC`** (por remitente, asunto o técnica MITRE) y **navegación por teclado (`←`/`→`)**:
 
 - **Motor MITRE ATT&CK Auto-Actualizable + Re-escaneo en vivo (`Ajustes → Motor MITRE ATT&CK`):**
   - Sincroniza automáticamente cada **12 horas** (o al pulsar **`Actualizar TTPs`**) el catálogo declarativo oficial `feeds/mitre-phishing-ttps.json` y verifica la última versión publicada en el catálogo STIX oficial de MITRE ATT&CK (`v20.0+`).
@@ -317,31 +360,22 @@ Para integrarse de forma natural y mantener máxima protección frente a nuevas 
   - Es **100 % pull-only y privado**: únicamente descarga reglas JSON declarativas validadas contra esquema y ReDoS (cero `eval`, cero ejecución de código remoto) sin enviar jamás información de tus correos.
 - **Apariencia (Tema Chrome + Matiz opcional):**
   - En modo **Automático (Chrome)** sigue al instante los cambios entre **Claro (`#ffffff`)** y **Oscuro (`#202124`)** del navegador. También puedes fijar **Oscuro** o **Claro** manualmente y elegir entre 5 colores de acento (*Azul Chrome, Verde Azulado, Esmeralda, Lavanda, Carmesí*) para igualar temas personalizados de Chrome.
-- **Control de Notificaciones y Popups (Pestaña `Ajustes`):** Puedes encender o apagar en tiempo real y de forma independiente:
-  1. **Auto-actualizar nuevos TTPs MITRE:** mantiene actualizado el catálogo de tácticas y técnicas de phishing cada 12 horas.
-  2. **Notificaciones de Chrome:** alertas nativas del navegador ante correos peligrosos o Chrome desactualizado.
-  3. **Popup flotante en bandeja (`Tienes X/Y en Warning`):** aviso discreto en la esquina inferior derecha cuando existen correos Rojos visibles (desaparece automáticamente al eliminarlos o al apagar este interruptor).
-  4. **Franja discreta dentro del correo:** línea compacta no invasiva de una sola fila encima de correos en Naranja o Rojo al abrirlos, con acceso directo a **`Detalles`**.
+- **Protección Activa y Notificaciones (`Ajustes → Protección Activa y Notificaciones`):** Puedes encender o apagar en tiempo real y de forma independiente estos **5 controles** (más el auto-actualizador MITRE), sin desactivar jamás la evaluación Zero-Trust:
+  1. **Escudo Activo de Clics (*Click-Time Link Shield*):** intercepta clics en enlaces de alto riesgo, *Open Redirects*, homógrafos y *Lookalikes* para mostrar su destino real neutralizado antes de abrirlos *(activado por defecto)*.
+  2. **Escudo Anti-ClickFix (Portapapeles):** detecta al instante si copias comandos de `PowerShell`, `mshta`, `curl | bash` o `certutil` desde un correo y te permite vaciar el portapapeles en 1 clic *(activado por defecto)*.
+  3. **Notificaciones de Chrome:** alertas nativas del navegador ante correos peligrosos o Chrome desactualizado.
+  4. **Popup flotante en bandeja (`Tienes X/Y en Warning`):** aviso discreto en la esquina inferior derecha cuando existen correos Rojos visibles (desaparece automáticamente al eliminarlos o al apagar este interruptor).
+  5. **Franja discreta dentro del correo:** línea compacta no invasiva de una sola fila encima de correos en Naranja o Rojo al abrirlos, con acceso directo a **`Detalles`**.
+- **Control Automático de Versión Pública (`Ajustes → Control de Versión`):**
+  1. PhishEWarning compara automáticamente en modo *pull-only* (sin enviar telemetría) tu **versión instalada** contra la **última versión pública** publicada en `acharteb/PhishEWarning-Public/releases/version.json`.
+  2. Si hay una versión nueva disponible, aparece automáticamente el botón **`⬆ Nueva vX.Y.Z`** en la barra superior del Panel Lateral y en **`Ajustes → Control de Versión`**.
+  3. También puedes verificar manualmente en cualquier momento entrando a **`Ajustes → Control de Versión`** y pulsando **`Verificar`**.
+  4. Al pulsar **`Descargar vX.Y.Z (.zip)`**, obtienes directamente el paquete oficial verificado del repositorio público (solo descomprime sobre tu carpeta fija y pulsa **`↻ Recargar`** en `chrome://extensions`).
 - **Política Zero-Trust Pura (sin exclusiones ni listas blancas):**
-  - **Validación completa siempre activa:** PhishEWarning **nunca omite el análisis ni baja a `0/100`** ningún correo y no mantiene listas blancas por remitente ni dominio. Todos los correos sin excepción son monitoreados y evaluados íntegramente contra los 4 módulos y las 16 TTPs de MITRE ATT&CK (incluyendo fraude BEC `T1534 / T1078`).
-- **Escudos Activos de Protección en Tiempo Real (`v3.8.0`, 0 permisos nuevos):**
-  - **Escudo Activo de Clics (*Click-Time Link Shield*):** Si haces clic por error en un enlace peligroso (homógrafo, *Open Redirect*, *Lookalike*, AiTM o enlace externo en un correo Rojo), PhishEWarning frena la navegación localmente y muestra el **destino real final neutralizado (`hxxps://...`)**, las razones técnicas, botón **`Cancelar y mantenerme seguro`**, consulta **`Revisar en VirusTotal ↗`** y apertura bajo riesgo consciente.
-  - **Detector de *Lookalike Domains* (Marcas + Dominio Propio, `MITRE T1583.001`):** Detecta dominios en ASCII que imitan marcas críticas o bancos (`rnicrosoft.com`, `paypa1.com`, `banesc0-seguridad.com`) y dominios espejo que suplantan el **propio dominio corporativo** de tu buzón (`rniempresa.com`, `miempresa-pagos.com`), sin falsos positivos en dominios oficiales.
-  - **Escudo Anti-ClickFix de Portapapeles (`MITRE T1204.002`):** Si copias un comando malicioso (`PowerShell -enc`, `mshta http`, `curl | bash`, `certutil -urlcache`) desde un correo, muestra una alerta inmediata para evitar que lo pegues en `Win+R` o Terminal y te permite **vaciar el portapapeles en 1 clic**.
-- **Endurecimiento AppSec OWASP ASVS (`v3.7.1`):**
-  - **CSP anti-exfiltración y anti-fingerprinting:** Política estricta `connect-src` limitada a los 3 dominios oficiales de consulta (`gmail.googleapis.com`, `raw.githubusercontent.com`, `versionhistory.googleapis.com`), `use_dynamic_url: true` en recursos accesibles, URLs de actualización fijadas al repositorio oficial `acharteb/PhishEWarning-Public`, *rate limiting* por pestaña, límites de tamaño de payload, timeouts `AbortController` y errores genéricos sin exposición interna.
-- **Auditoría Local de Vulnerabilidades y Postura Zero-Trust (`v3.7.0`, 0 permisos nuevos):**
-  - **Madurez de MFA (2FA / Passkeys FIDO2):** Incluye accesos directos en 1 clic a los portales oficiales de Google y Microsoft, detecta automáticamente si tu equipo soporta **Passkeys / biometría FIDO2** (Windows Hello / Touch ID) y clasifica tu nivel de protección (`Sin MFA`, `Solo SMS`, `App Autenticadora`, `Passkey / FIDO2`).
-  - **Detección automática de vulnerabilidades locales:** Sin añadir permisos nuevos, consolida en un índice **0–100 %** extensiones de Chrome con permisos críticos (`debugger`, `proxy`, `cookies + <all_urls>`) o instaladas fuera de la tienda (*sideload*), estado de Chrome, ausencia de escáner de descargas, `SPF/DKIM/DMARC` desconectado en Gmail, Higiene de Chrome y motor MITRE. **No invasiva:** se oculta automáticamente al alcanzar el **100 % en Verde** (accesible desde `Postura Zero-Trust ✓` en el pie).
-  - **Correlación contextual en vivo:** Si abres un correo con robo de credenciales/sesión (`T1598`, `T1557` AiTM, `T1528`) o entrega de malware mientras tienes MFA desactivado/débil, Chrome desactualizado o sin escáner de descargas, muestra un aviso contextual directo dentro del Reporte del correo.
-- **Endurecimiento Interno MV3 y Detección de Formularios HTML Embebidos (`v3.6.1`):**
+  - **Validación completa siempre activa:** PhishEWarning **nunca omite el análisis ni baja a `0/100`** ningún correo y no mantiene listas blancas por remitente ni dominio. Todos los correos sin excepción son monitoreados y evaluados íntegramente contra los 4 módulos, el motor de *Lookalikes* (`T1583.001`), formularios HTML embebidos y las 16 TTPs de MITRE ATT&CK (incluyendo fraude BEC `T1534 / T1078`).
+- **Endurecimiento Interno MV3 y AppSec OWASP ASVS (`v3.6.1 – v3.7.1`):**
   - **Separación estricta de privilegios y HTTPS obligatorio:** Todas las acciones administrativas (Log SOC, ajustes, OAuth y actualizaciones) están bloqueadas para scripts de página y reservadas exclusivamente al Panel Lateral interno (`chrome-extension://<id>/ui/...`), con validación de marco principal (`frameId === 0`) y protocolo `https://` estricto.
-  - **Formularios HTML / CSRF y robo de contraseñas dentro del correo:** Detecta etiquetas `<form>` incrustadas en correos HTML (tanto en el DOM como en la fuente MIME de Gmail), penalizando formularios con `<input type="password">` (`EMBEDDED_CREDENTIAL_FORM`, **+60 pts / Rojo** si envían a dominio externo, MITRE `T1598`) y formularios ocultos o `POST` hacia dominios externos (`EMBEDDED_HTML_FORM_CSRF`, **+35 pts**, MITRE `T1566.002`), además de inspeccionar la URL `action` con `urlAnalyzer.js`.
-- **Escudo Visual Anti-Quishing en Pantalla (`v3.6.0`):**
-  - Los códigos QR legítimos en firmas corporativas (URL HTTPS segura o vCard) se mantienen **100 % visibles** (`QR Verificado`, `+0 pts`).
-  - Los códigos QR maliciosos, de correos de solo QR hacia dominios externos o bloqueados por CORS en correos sospechosos se **desenfocan y cubren físicamente en pantalla**, impidiendo que la cámara del teléfono los lea por error. Muestra el destino neutralizado (`hxxps://...`), un botón **`Ver reporte`** y un botón **`Mostrar bajo mi riesgo`**.
-- **Control Automático de Versión Pública (`v3.6.0`):**
-  - Compara tu versión instalada contra la última versión pública en `PhishEWarning-Public` (100 % *pull-only*, sin telemetría). Cuando existe una versión superior, aparece el aviso **`⬆ Nueva vX.Y.Z`** directamente en la barra superior del Panel Lateral y en **`Ajustes → Control de Versión`** con acceso directo al ZIP oficial.
+  - **CSP anti-exfiltración y anti-fingerprinting:** Política estricta `connect-src` limitada a los 3 dominios oficiales de consulta (`gmail.googleapis.com`, `raw.githubusercontent.com`, `versionhistory.googleapis.com`), `use_dynamic_url: true`, URLs de actualización fijadas al repositorio oficial `acharteb/PhishEWarning-Public`, *rate limiting* por pestaña, límites de tamaño de payload, timeouts `AbortController` y errores genéricos sin exposición interna.
 - **Panel Lateral Inteligente (Auto-minimizado fuera del correo + Auto-apertura en `Reporte`):**
   - **Fuera de Gmail / Outlook Web:** Si cambias a otra pestaña o navegas a una URL diferente, PhishEWarning **oculta automáticamente** el Panel Lateral para liberar el 100 % de tu pantalla.
   - **Al abrir cualquier correo:** Al regresar a Gmail u Outlook Web y abrir un correo (con clic o tecla `Enter`), el Panel Lateral se **activa automáticamente en la pestaña `Reporte`** para mostrar el veredicto (**Seguro**, **Sospechoso** o **Peligro**).
@@ -353,19 +387,22 @@ Para integrarse de forma natural y mantener máxima protección frente a nuevas 
 ## 10. ¿Qué hacer si PhishEWarning marca un correo en Naranja o Rojo?
 
 Sigue esta regla práctica de **5 pasos**:
-1. **No hagas clic** en enlaces ni botones dentro del correo.
-2. **No descargues ni abras** archivos adjuntos (especialmente `.html`, `.zip` con contraseña, `.iso`, `.docm` o `.exe`).
-3. **No escanees códigos QR** incluidos en el mensaje con tu teléfono.
+1. **No hagas clic** en enlaces ni botones dentro del correo (y si hiciste clic por error y apareció el **Escudo Activo de Clics**, pulsa **`Cancelar y mantenerme seguro`**).
+2. **No descargues ni abras** archivos adjuntos (especialmente `.html`, `.zip` con contraseña, `.iso`, `.docm` o `.exe`) ni pegues comandos en `Win+R` o Terminal (si copiaste un comando sospechoso, pulsa **`Vaciar portapapeles ahora`**).
+3. **No escanees códigos QR** bloqueados por el **Escudo Visual Anti-Quishing** con tu teléfono.
 4. **Verifica por un canal oficial independiente:** Si el correo afirma ser de tu banco, servicio o empresa, cierra el correo y entra escribiendo tú mismo la dirección oficial en el navegador o llama al número oficial.
 5. **Reporta o elimina el mensaje:** Usa el botón **Informar de phishing** de Gmail/Outlook (y si cuentas con equipo SOC/DFIR, exporta la evidencia desde la pestaña **`Log SOC`** en formato **Wazuh `.ndjson`**, **DFIR `.json`** o **SOC `.csv`**).
 
 ---
 
-## 11. Notas Prácticas y Limitaciones Conocidas
+## 11. Notas Prácticas, Múltiples Perfiles y Limitaciones Conocidas
 
-- **Correos en Outlook Web:** En Outlook Web funcionan todos los análisis locales (semáforo, alertas, enlaces, homógrafos, Open Redirects, urgencia, *Image-based Phishing*, Quishing, adjuntos, banner y Log SOC). La consulta automática de cabeceras `SPF`/`DKIM`/`DMARC` mediante OAuth aplica únicamente a **Gmail** (vía Gmail API).
+- **Uso con múltiples perfiles de correo (Personal + Corporativo):**
+  - **Recomendación óptima — Perfiles separados de Chrome:** Crea un perfil de Chrome para tu correo personal y otro para tu correo corporativo (clic en tu avatar arriba a la derecha de Chrome → **`Añadir`**) e instala PhishEWarning en cada perfil. Así cada perfil mantiene **100 % aislados** su propio `Log SOC`, su propia conexión OAuth de Gmail API, su propia evaluación de postura MFA y su propio **dominio corporativo detectado automáticamente** para alertas de *Lookalike* (`CORPORATE_LOOKALIKE_DOMAIN`).
+  - **Si usas varias cuentas dentro del mismo perfil de Chrome (ej. `/mail/u/0/` y `/mail/u/1/`):** El análisis local de enlaces, QR, adjuntos, Escudo Activo de Clics, Anti-ClickFix y las 16 TTPs MITRE funciona normalmente en todas las pestañas de Gmail y Outlook Web. Sin embargo, el `Log SOC` se comparte dentro de ese perfil y la conexión OAuth de Gmail API (SPF/DKIM/DMARC) se vincula a la cuenta de Google con la que autorizaste el perfil; por ello, para separar trabajo y vida personal, siempre es mejor usar perfiles separados de Chrome.
+- **Correos en Outlook Web:** En Outlook Web funcionan todos los análisis locales (semáforo, Escudo Activo de Clics, Escudo Visual QR, Anti-ClickFix, *Lookalikes*, formularios HTML embebidos, homógrafos, Open Redirects, urgencia, *Image-based Phishing*, adjuntos, franja discreta y Log SOC). La consulta automática de cabeceras `SPF`/`DKIM`/`DMARC` mediante OAuth aplica únicamente a **Gmail** (vía Gmail API).
 - **Posibles falsos positivos menores:** Algunos boletines comerciales o plataformas de correo masivo utilizan dominios distintos en `Return-Path` o acortadores de enlaces. PhishEWarning pondera esos casos con puntajes bajos cuando `DKIM` y `DMARC` son válidos, pero siempre revisa el desglose del Side Panel si tienes dudas sobre un correo en Naranja.
-- **Imágenes bloqueadas por CORS al escanear QR:** Algunas imágenes alojadas en servidores externos restringen la lectura de píxeles en `<canvas>` por seguridad del navegador; aun en esos casos, PhishEWarning mantiene activa la alerta preventiva de Quishing cuando el correo te incita a escanear un código QR.
+- **Imágenes bloqueadas por CORS al escanear QR:** Algunas imágenes alojadas en servidores externos restringen la lectura de píxeles en `<canvas>` por seguridad del navegador; en esos casos, si el correo es sospechoso o de solo QR, el **Escudo Visual Anti-Quishing** cubre preventivamente la imagen en pantalla y mantiene la alerta activa.
 - **Desconectar Gmail API en cualquier momento:** Si ya no deseas que la extensión consulte cabeceras de Gmail, haz clic en **`Desconectar Gmail`** en la esquina superior derecha del Side Panel.
 
 ---
