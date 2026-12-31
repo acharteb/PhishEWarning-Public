@@ -1,7 +1,7 @@
 {
-  "latest_version": "3.7.1",
+  "latest_version": "3.8.0",
   "released_at": "2026-12-31",
   "download_url": "https://github.com/acharteb/PhishEWarning-Public/raw/main/releases/PhishEWarning-latest.zip",
   "release_notes_url": "https://acharteb.github.io/PhishEWarning-Public/#s2",
-  "highlights": "Endurecimiento AppSec OWASP ASVS (CSP connect-src, use_dynamic_url, URLs fijadas al repo oficial, rate limiting, timeouts AbortController y SHA pinning en CI)"
+  "highlights": "Escudo Activo de Clics (Click-Time Link Shield) + Detector de Lookalike Domains (Marcas y Dominio Corporativo) + Escudo Anti-ClickFix de Portapapeles (0 permisos nuevos)"
 }
